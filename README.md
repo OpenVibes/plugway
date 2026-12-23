@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://openvibes.github.io/plugway/"><b>Website</b></a> ·
+  <a href="https://plugway.servewell.site/"><b>Website</b></a> ·
   <a href="https://github.com/OpenVibes/plugway/releases/latest/download/Plugway-android.apk">Download (Android)</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#connect-an-agent">Connect an agent</a> ·
