@@ -1,0 +1,22 @@
+{
+ "call": {
+  "id": 369,
+  "at": "2026-12-23T04:08:06Z",
+  "agent": "claude-code 2.1",
+  "key": {
+   "id": 1,
+   "name": "Claude Code"
+  },
+  "app": "postbox",
+  "tool": "search_mail",
+  "ref": "postbox.search_mail",
+  "args": {
+   "query": "library"
+  },
+  "ms": 4,
+  "chars": 39,
+  "status": "ok",
+  "message": null,
+  "note": null
+ }
+}

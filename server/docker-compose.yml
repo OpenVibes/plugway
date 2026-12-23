@@ -1,0 +1,75 @@
+# Plugway. Settings go in server/.env (copy .env.example); the file is optional.
+name: plugway
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: plugway-api
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    # Host networking, so apps are reached on 127.0.0.1 as they are. It listens on PLUGWAY_BIND:PLUGWAY_PORT (0.0.0.0:8640 by
+    # default) over plain HTTP: keep it on a private network such as Tailscale or WireGuard, and firewall the port from
+    # the internet.
+    network_mode: host
+    depends_on: [tray]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PLUGWAY_DATA: /data
+      PLUGWAY_TRAY: ${PLUGWAY_TRAY:-/tray/tray.sock}
+      PLUGWAY_POWER: ${PLUGWAY_POWER:-/power/power.sock}
+    volumes:
+      - data:/data                                                      # database and the key that encrypts the secrets in it
+      - tray:/tray                                                      # the tray's socket
+      - ${PLUGWAY_POWER_DIR:-~/.local/share/plugway/power}:/power:ro    # the power helper's socket (see power.py)
+
+  # Runs apps that are commands (npx, uvx). They are other people's code, so they get none of Plugway's data and can write only
+  # to a cache, temporary files and the folder of the tray's socket. They can't reach the host's 127.0.0.1, but they can reach
+  # the internet, ports the host or other containers open, and your network; docs/HARDENING.md closes that. They aren't
+  # kept apart from each other: one can read another's environment variables.
+  tray:
+    image: plugway-api
+    pull_policy: never                                                  # it's the image built for `api`
+    command: ["python", "-m", "plugway.tray", "serve", "--socket", "/tray/tray.sock"]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    networks: [tray]
+    read_only: true
+    tmpfs:
+      - /tmp:exec,size=512m,mode=1777
+    environment:
+      HOME: /cache                                                      # npx and uvx keep what they download under it
+    volumes:
+      - tray:/tray
+      - cache:/cache
+    mem_limit: ${PLUGWAY_TRAY_MEMORY:-2g}
+    pids_limit: 1024                                                    # threads count too, and one npx app has about 25
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.socket(socket.AF_UNIX).connect('/tray/tray.sock')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+
+networks:
+  tray:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: plugway-tray                      # a fixed name for firewall rules, at most 15 characters
+
+volumes:
+  data:
+    name: plugway_data
+  tray:
+    name: plugway_tray
+  cache:
+    name: plugway_cache

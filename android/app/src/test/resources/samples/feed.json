@@ -1,0 +1,294 @@
+{
+ "cursor": "8",
+ "pending": 2,
+ "events": [
+  {
+   "id": 1,
+   "at": "2026-12-22T02:07:52Z",
+   "kind": "approval",
+   "title": "Claude Code wants to use Postbox reply",
+   "text": "Answer the library",
+   "approval": {
+    "id": 1,
+    "kind": "tool",
+    "status": "allowed",
+    "app": {
+     "slug": "postbox",
+     "name": "Postbox",
+     "color": "#FFB02E"
+    },
+    "tool": "reply",
+    "args": "{\n  \"id\": \"m2\",\n  \"text\": \"Thank you, I'll bring it on Monday.\"\n}",
+    "reason": "Answer the library",
+    "agent": "claude-code 2.1",
+    "key": {
+     "id": 1,
+     "name": "Claude Code"
+    },
+    "profile": {
+     "id": 1,
+     "name": "Everyday"
+    },
+    "created_at": "2026-12-22T02:07:52Z",
+    "expires_at": "2026-12-22T02:19:22Z",
+    "decided_at": "2026-12-22T02:09:22Z",
+    "decided_by": "web",
+    "decision": "once",
+    "used": false
+   },
+   "app": "postbox"
+  },
+  {
+   "id": 2,
+   "at": "2026-12-22T02:09:22Z",
+   "kind": "answered",
+   "title": "Postbox: allowed",
+   "text": "Claude Code, reply",
+   "approval": {
+    "id": 1,
+    "kind": "tool",
+    "status": "allowed",
+    "app": {
+     "slug": "postbox",
+     "name": "Postbox",
+     "color": "#FFB02E"
+    },
+    "tool": "reply",
+    "args": "{\n  \"id\": \"m2\",\n  \"text\": \"Thank you, I'll bring it on Monday.\"\n}",
+    "reason": "Answer the library",
+    "agent": "claude-code 2.1",
+    "key": {
+     "id": 1,
+     "name": "Claude Code"
+    },
+    "profile": {
+     "id": 1,
+     "name": "Everyday"
+    },
+    "created_at": "2026-12-22T02:07:52Z",
+    "expires_at": "2026-12-22T02:19:22Z",
+    "decided_at": "2026-12-22T02:09:22Z",
+    "decided_by": "web",
+    "decision": "once",
+    "used": false
+   },
+   "app": "postbox"
+  },
+  {
+   "id": 3,
+   "at": "2026-12-22T08:07:52Z",
+   "kind": "approval",
+   "title": "Claude Code wants to use Ledger delete_transaction",
+   "text": "It looks like a double entry",
+   "approval": {
+    "id": 2,
+    "kind": "tool",
+    "status": "denied",
+    "app": {
+     "slug": "ledger",
+     "name": "Ledger",
+     "color": "#FFE14D"
+    },
+    "tool": "delete_transaction",
+    "args": "{\n  \"id\": 412\n}",
+    "reason": "It looks like a double entry",
+    "agent": "claude-code 2.1",
+    "key": {
+     "id": 1,
+     "name": "Claude Code"
+    },
+    "profile": {
+     "id": 1,
+     "name": "Everyday"
+    },
+    "created_at": "2026-12-22T08:07:52Z",
+    "expires_at": "2026-12-22T08:19:22Z",
+    "decided_at": "2026-12-22T08:09:22Z",
+    "decided_by": "web",
+    "decision": null,
+    "used": false
+   },
+   "app": "ledger"
+  },
+  {
+   "id": 4,
+   "at": "2026-12-22T08:09:22Z",
+   "kind": "answered",
+   "title": "Ledger: denied",
+   "text": "Claude Code, delete_transaction",
+   "approval": {
+    "id": 2,
+    "kind": "tool",
+    "status": "denied",
+    "app": {
+     "slug": "ledger",
+     "name": "Ledger",
+     "color": "#FFE14D"
+    },
+    "tool": "delete_transaction",
+    "args": "{\n  \"id\": 412\n}",
+    "reason": "It looks like a double entry",
+    "agent": "claude-code 2.1",
+    "key": {
+     "id": 1,
+     "name": "Claude Code"
+    },
+    "profile": {
+     "id": 1,
+     "name": "Everyday"
+    },
+    "created_at": "2026-12-22T08:07:52Z",
+    "expires_at": "2026-12-22T08:19:22Z",
+    "decided_at": "2026-12-22T08:09:22Z",
+    "decided_by": "web",
+    "decision": null,
+    "used": false
+   },
+   "app": "ledger"
+  },
+  {
+   "id": 5,
+   "at": "2026-12-23T00:37:52Z",
+   "kind": "approval",
+   "title": "Claude Code wants to use Workbench wipe_cache",
+   "text": "The build uses old files",
+   "approval": {
+    "id": 3,
+    "kind": "tool",
+    "status": "allowed",
+    "app": {
+     "slug": "workbench",
+     "name": "Workbench",
+     "color": "#FF7A45"
+    },
+    "tool": "wipe_cache",
+    "args": "{\n  \"project\": \"tide-clock\"\n}",
+    "reason": "The build uses old files",
+    "agent": "claude-code 2.1",
+    "key": {
+     "id": 1,
+     "name": "Claude Code"
+    },
+    "profile": {
+     "id": 1,
+     "name": "Everyday"
+    },
+    "created_at": "2026-12-23T00:37:52Z",
+    "expires_at": "2026-12-23T01:39:22Z",
+    "decided_at": "2026-12-23T00:39:22Z",
+    "decided_by": "web",
+    "decision": "hour",
+    "used": false
+   },
+   "app": "workbench"
+  },
+  {
+   "id": 6,
+   "at": "2026-12-23T00:39:22Z",
+   "kind": "answered",
+   "title": "Workbench: allowed",
+   "text": "Claude Code, wipe_cache",
+   "approval": {
+    "id": 3,
+    "kind": "tool",
+    "status": "allowed",
+    "app": {
+     "slug": "workbench",
+     "name": "Workbench",
+     "color": "#FF7A45"
+    },
+    "tool": "wipe_cache",
+    "args": "{\n  \"project\": \"tide-clock\"\n}",
+    "reason": "The build uses old files",
+    "agent": "claude-code 2.1",
+    "key": {
+     "id": 1,
+     "name": "Claude Code"
+    },
+    "profile": {
+     "id": 1,
+     "name": "Everyday"
+    },
+    "created_at": "2026-12-23T00:37:52Z",
+    "expires_at": "2026-12-23T01:39:22Z",
+    "decided_at": "2026-12-23T00:39:22Z",
+    "decided_by": "web",
+    "decision": "hour",
+    "used": false
+   },
+   "app": "workbench"
+  },
+  {
+   "id": 7,
+   "at": "2026-12-23T03:58:52Z",
+   "kind": "approval",
+   "title": "Claude Code wants to use Postbox send_mail",
+   "text": "You asked me to answer Priya about dinner",
+   "approval": {
+    "id": 4,
+    "kind": "tool",
+    "status": "pending",
+    "app": {
+     "slug": "postbox",
+     "name": "Postbox",
+     "color": "#FFB02E"
+    },
+    "tool": "send_mail",
+    "args": "{\n  \"to\": \"Priya\",\n  \"subject\": \"Friday\",\n  \"text\": \"Hi Priya, Friday at seven works. Bring the dessert! Mina\"\n}",
+    "reason": "You asked me to answer Priya about dinner",
+    "agent": "claude-code 2.1",
+    "key": {
+     "id": 1,
+     "name": "Claude Code"
+    },
+    "profile": {
+     "id": 1,
+     "name": "Everyday"
+    },
+    "created_at": "2026-12-23T03:58:52Z",
+    "expires_at": "2026-12-23T05:58:52Z",
+    "decided_at": null,
+    "decided_by": null,
+    "decision": null,
+    "used": false
+   },
+   "app": "postbox"
+  },
+  {
+   "id": 8,
+   "at": "2026-12-23T04:06:04Z",
+   "kind": "approval",
+   "title": "Claude Code wants to use Trips cancel_trip",
+   "text": "The dates clash with the cabin",
+   "approval": {
+    "id": 5,
+    "kind": "tool",
+    "status": "pending",
+    "app": {
+     "slug": "trips",
+     "name": "Trips",
+     "color": "#9ADCF0"
+    },
+    "tool": "cancel_trip",
+    "args": "{\n  \"trip\": \"Weekend in Ghent\"\n}",
+    "reason": "The dates clash with the cabin",
+    "agent": "claude-code 2.1",
+    "key": {
+     "id": 1,
+     "name": "Claude Code"
+    },
+    "profile": {
+     "id": 1,
+     "name": "Everyday"
+    },
+    "created_at": "2026-12-23T04:06:04Z",
+    "expires_at": "2026-12-23T06:06:04Z",
+    "decided_at": null,
+    "decided_by": null,
+    "decision": null,
+    "used": false
+   },
+   "app": "trips"
+  }
+ ]
+}

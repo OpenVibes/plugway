@@ -1,0 +1,263 @@
+{
+ "app": {
+  "id": 10,
+  "slug": "workbench",
+  "name": "Workbench",
+  "about": "Your code projects: tests, builds, logs and time spent.",
+  "color": "#FF7A45",
+  "transport": "http",
+  "url": "http://127.0.0.1:8643/workbench/mcp",
+  "auth": "bearer",
+  "header_name": "",
+  "has_key": true,
+  "key_tail": "cdef",
+  "command": "",
+  "args": [],
+  "env_names": [],
+  "state": "asleep",
+  "state_since": "2026-12-09T05:07:52Z",
+  "error": null,
+  "latency_ms": null,
+  "mode": "on_demand",
+  "wake_rule": "ask",
+  "idle_minutes": 15,
+  "held": false,
+  "sleeps_at": null,
+  "wake_ms": null,
+  "power": {
+   "kind": "helper",
+   "unit": "compose:workbench",
+   "can": true
+  },
+  "outside_use": false,
+  "outside_note": "",
+  "note": "Run the tests first.",
+  "tools": 9,
+  "tokens_direct": 530,
+  "refreshed_at": "2026-12-09T05:07:52Z",
+  "last_call_at": "2026-12-22T22:36:04Z",
+  "calls_24h": 3,
+  "errors_24h": 0,
+  "builtin": false
+ },
+ "guide": "Your code projects: tests, builds, logs and time spent.\n\nRun the tests before a build, and never deploy on a red build.",
+ "tools": [
+  {
+   "app": "workbench",
+   "name": "list_projects",
+   "ref": "workbench.list_projects",
+   "title": "",
+   "description": "All projects and how they are doing.",
+   "args": [],
+   "kind": "read",
+   "tokens": 40,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 15,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T17:39:28Z"
+  },
+  {
+   "app": "workbench",
+   "name": "run_tests",
+   "ref": "workbench.run_tests",
+   "title": "",
+   "description": "Run a project's tests.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "only",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 65,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 25,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T22:36:04Z"
+  },
+  {
+   "app": "workbench",
+   "name": "build",
+   "ref": "workbench.build",
+   "title": "",
+   "description": "Build a project.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 64,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 9,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-20T14:05:15Z"
+  },
+  {
+   "app": "workbench",
+   "name": "read_log",
+   "ref": "workbench.read_log",
+   "title": "",
+   "description": "The last lines of a project's log.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "lines",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 68,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "list_branches",
+   "ref": "workbench.list_branches",
+   "title": "",
+   "description": "The branches of a project.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 54,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "start_timer",
+   "ref": "workbench.start_timer",
+   "title": "",
+   "description": "Start counting time for a project.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 55,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "stop_timer",
+   "ref": "workbench.stop_timer",
+   "title": "",
+   "description": "Stop counting time.",
+   "args": [],
+   "kind": "write",
+   "tokens": 34,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "deploy",
+   "ref": "workbench.deploy",
+   "title": "",
+   "description": "Put a version of a project live.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 66,
+   "policy": "block",
+   "policy_from": "profile",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "wipe_cache",
+   "ref": "workbench.wipe_cache",
+   "title": "",
+   "description": "Delete a project's build cache.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 54,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  }
+ ]
+}

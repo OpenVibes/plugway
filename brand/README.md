@@ -1,0 +1,9 @@
+# Plugway's icon and Sock
+Rebuild everything: `.venv/bin/python brand/make-brand.py` (Playwright + Chrome). Every number lives at the top of that script; never edit the output by hand.
+- **Icon:** `icon.svg` and `icon-{32,192,512,1024}.png` rounded tile, for web and docs; `icon-flat.svg`, `icon-180.png` (apple-touch-icon), `icon-flat-1024.png` full-bleed square, for iOS and stores; `icon-foreground.svg`, `icon-foreground-432.png` Android adaptive foreground (background `#4A0D18`); `icon-mono.svg` one colour, `currentColor`, for themed and notification icons.
+- **Sock:** `sock-{on,waking,asleep,off,down,disconnected}.svg`, transparent; `<g>` classes `plate eye-l eye-r mouth lamp` (disconnected has only `plate`). The files are still: blink with `scaleY(.1)` on each eye about its centre for 140 ms, and pulse the lamp's second ellipse while waking. `sheet.png` shows everything on the three grounds.
+- **Plate** (96 box, x right, y down): square 4..92, corner 21, rim `#C9B08F`; ivory face `#F6ECDA` x 6..90, y 6..87, corner 19. Off: face `#8F7F76`, rim `#6B5C55`, holes and lamp (r 6) flat `#55443F`.
+- **On:** eyes (28.5, 43) and (67.5, 43) r 8.5; mouth (48, 65) r 11.5; holes `#2A0810` with a 3-high crescent `#120306` along the top edge (3D: real depth instead).
+- **Lamp:** centre (76, 20), dark ring r 8.25 `#2A0810`, lens r 6, lit `#FFA63D`, unlit `#6E4B48`. Down: ring r 9.5 `#FF6B5E`, dark centre r 5.5. Mono: a cut-out r 6.
+- **Lines** are 5.5 wide with round ends. Closed eye: 18 long in all, at the eye's centre. Waking: left eye open, right closed, mouth ellipse 9 x 14.5 (radii). Asleep: both closed, mouth r 4.5. Down: crosses reach 5.5 each way from the eye's centre; mouth `M31.5 65q5.5 -10 11 0t11 0t11 0`.
+- **Disconnected:** outline 4 wide, `#95807A`, square 6..90, corner 19, 16 dashes of 8.5 plus round ends, one centred on each side. Plate share of the tile: icon 78%, flat 68%, adaptive 50% (inside the 66/108 circle).

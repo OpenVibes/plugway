@@ -1,0 +1,15 @@
+# The release key and its password never leave this machine.
+keystore/
+*.jks
+*.keystore
+keystore.properties
+
+.gradle/
+.kotlin/
+build/
+app/build/
+dist/
+local.properties
+*.apk
+.idea/
+*.iml

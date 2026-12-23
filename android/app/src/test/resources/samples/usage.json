@@ -1,0 +1,475 @@
+{
+ "days": [
+  {
+   "date": "2026-12-17",
+   "calls": 41,
+   "errors": 2
+  },
+  {
+   "date": "2026-12-18",
+   "calls": 35,
+   "errors": 3
+  },
+  {
+   "date": "2026-12-19",
+   "calls": 18,
+   "errors": 0
+  },
+  {
+   "date": "2026-12-20",
+   "calls": 12,
+   "errors": 0
+  },
+  {
+   "date": "2026-12-21",
+   "calls": 27,
+   "errors": 2
+  },
+  {
+   "date": "2026-12-22",
+   "calls": 38,
+   "errors": 0
+  },
+  {
+   "date": "2026-12-23",
+   "calls": 10,
+   "errors": 0
+  }
+ ],
+ "tools": [
+  {
+   "ref": "chores.list_chores",
+   "calls": 18,
+   "errors": 0,
+   "avg_ms": 11
+  },
+  {
+   "ref": "weather.forecast",
+   "calls": 16,
+   "errors": 0,
+   "avg_ms": 27
+  },
+  {
+   "ref": "workbench.run_tests",
+   "calls": 15,
+   "errors": 0,
+   "avg_ms": 1410
+  },
+  {
+   "ref": "postbox.list_unread",
+   "calls": 13,
+   "errors": 0,
+   "avg_ms": 15
+  },
+  {
+   "ref": "recipes.get_recipe",
+   "calls": 12,
+   "errors": 3,
+   "avg_ms": 15
+  },
+  {
+   "ref": "recipes.search_recipes",
+   "calls": 12,
+   "errors": 0,
+   "avg_ms": 20
+  },
+  {
+   "ref": "postbox.read_message",
+   "calls": 11,
+   "errors": 0,
+   "avg_ms": 19
+  },
+  {
+   "ref": "postbox.search_mail",
+   "calls": 11,
+   "errors": 0,
+   "avg_ms": 29
+  },
+  {
+   "ref": "trips.get_trip",
+   "calls": 11,
+   "errors": 0,
+   "avg_ms": 17
+  },
+  {
+   "ref": "ledger.search_transactions",
+   "calls": 10,
+   "errors": 0,
+   "avg_ms": 42
+  },
+  {
+   "ref": "garden.what_to_water",
+   "calls": 8,
+   "errors": 0,
+   "avg_ms": 11
+  },
+  {
+   "ref": "ledger.get_month",
+   "calls": 7,
+   "errors": 0,
+   "avg_ms": 46
+  },
+  {
+   "ref": "library.search_books",
+   "calls": 7,
+   "errors": 0,
+   "avg_ms": 13
+  },
+  {
+   "ref": "recipes.shopping_list",
+   "calls": 6,
+   "errors": 0,
+   "avg_ms": 19
+  },
+  {
+   "ref": "chores.mark_done",
+   "calls": 4,
+   "errors": 0,
+   "avg_ms": 9
+  },
+  {
+   "ref": "ledger.compare_months",
+   "calls": 4,
+   "errors": 0,
+   "avg_ms": 38
+  },
+  {
+   "ref": "photos.search_photos",
+   "calls": 4,
+   "errors": 0,
+   "avg_ms": 20
+  },
+  {
+   "ref": "trips.train_times",
+   "calls": 4,
+   "errors": 4,
+   "avg_ms": 40
+  },
+  {
+   "ref": "workbench.list_projects",
+   "calls": 4,
+   "errors": 0,
+   "avg_ms": 15
+  },
+  {
+   "ref": "workbench.build",
+   "calls": 3,
+   "errors": 0,
+   "avg_ms": 571
+  },
+  {
+   "ref": "garden.log_watering",
+   "calls": 1,
+   "errors": 0,
+   "avg_ms": 17
+  }
+ ],
+ "never": [
+  {
+   "ref": "chores.add_chore",
+   "tokens": 79
+  },
+  {
+   "ref": "chores.assign_chore",
+   "tokens": 67
+  },
+  {
+   "ref": "chores.streaks",
+   "tokens": 40
+  },
+  {
+   "ref": "chores.clear_done",
+   "tokens": 39
+  },
+  {
+   "ref": "garden.list_beds",
+   "tokens": 37
+  },
+  {
+   "ref": "garden.get_plant",
+   "tokens": 53
+  },
+  {
+   "ref": "garden.add_plant",
+   "tokens": 62
+  },
+  {
+   "ref": "garden.harvest_history",
+   "tokens": 56
+  },
+  {
+   "ref": "garden.remove_plant",
+   "tokens": 63
+  },
+  {
+   "ref": "ledger.list_accounts",
+   "tokens": 39
+  },
+  {
+   "ref": "ledger.export_year",
+   "tokens": 58
+  },
+  {
+   "ref": "ledger.add_expense",
+   "tokens": 76
+  },
+  {
+   "ref": "ledger.set_budget",
+   "tokens": 69
+  },
+  {
+   "ref": "ledger.delete_transaction",
+   "tokens": 55
+  },
+  {
+   "ref": "library.get_book",
+   "tokens": 54
+  },
+  {
+   "ref": "library.list_loans",
+   "tokens": 39
+  },
+  {
+   "ref": "library.lend_book",
+   "tokens": 63
+  },
+  {
+   "ref": "library.return_book",
+   "tokens": 52
+  },
+  {
+   "ref": "library.add_book",
+   "tokens": 65
+  },
+  {
+   "ref": "library.rate_book",
+   "tokens": 65
+  },
+  {
+   "ref": "library.reading_stats",
+   "tokens": 42
+  },
+  {
+   "ref": "photos.get_photo",
+   "tokens": 47
+  },
+  {
+   "ref": "photos.list_albums",
+   "tokens": 41
+  },
+  {
+   "ref": "photos.find_duplicates",
+   "tokens": 45
+  },
+  {
+   "ref": "photos.create_album",
+   "tokens": 78
+  },
+  {
+   "ref": "photos.add_to_album",
+   "tokens": 73
+  },
+  {
+   "ref": "photos.delete_photos",
+   "tokens": 57
+  },
+  {
+   "ref": "postbox.send_mail",
+   "tokens": 75
+  },
+  {
+   "ref": "postbox.reply",
+   "tokens": 56
+  },
+  {
+   "ref": "postbox.move_to_folder",
+   "tokens": 66
+  },
+  {
+   "ref": "postbox.trash_message",
+   "tokens": 49
+  },
+  {
+   "ref": "postbox.empty_spam",
+   "tokens": 39
+  },
+  {
+   "ref": "recipes.scale_recipe",
+   "tokens": 75
+  },
+  {
+   "ref": "recipes.add_recipe",
+   "tokens": 111
+  },
+  {
+   "ref": "recipes.edit_recipe",
+   "tokens": 88
+  },
+  {
+   "ref": "recipes.plan_week",
+   "tokens": 73
+  },
+  {
+   "ref": "recipes.delete_recipe",
+   "tokens": 56
+  },
+  {
+   "ref": "trips.list_trips",
+   "tokens": 37
+  },
+  {
+   "ref": "trips.search_places",
+   "tokens": 54
+  },
+  {
+   "ref": "trips.packing_list",
+   "tokens": 52
+  },
+  {
+   "ref": "trips.add_stop",
+   "tokens": 62
+  },
+  {
+   "ref": "trips.share_trip",
+   "tokens": 66
+  },
+  {
+   "ref": "trips.cancel_trip",
+   "tokens": 54
+  },
+  {
+   "ref": "weather.current",
+   "tokens": 52
+  },
+  {
+   "ref": "weather.rain_radar",
+   "tokens": 55
+  },
+  {
+   "ref": "weather.frost_warning",
+   "tokens": 40
+  },
+  {
+   "ref": "weather.sun_times",
+   "tokens": 51
+  },
+  {
+   "ref": "weather.save_place",
+   "tokens": 50
+  },
+  {
+   "ref": "workbench.read_log",
+   "tokens": 68
+  },
+  {
+   "ref": "workbench.list_branches",
+   "tokens": 54
+  },
+  {
+   "ref": "workbench.start_timer",
+   "tokens": 55
+  },
+  {
+   "ref": "workbench.stop_timer",
+   "tokens": 34
+  },
+  {
+   "ref": "workbench.deploy",
+   "tokens": 66
+  },
+  {
+   "ref": "workbench.wipe_cache",
+   "tokens": 54
+  }
+ ],
+ "failing": [
+  {
+   "ref": "trips.train_times",
+   "errors": 4,
+   "last_error": "FAILED: Error executing tool train_times: The timetable service doesn't answer. Try again later."
+  },
+  {
+   "ref": "recipes.get_recipe",
+   "errors": 3,
+   "last_error": "FAILED: Error executing tool get_recipe: There is no recipe called Plum tart."
+  }
+ ],
+ "apps": [
+  {
+   "slug": "postbox",
+   "calls": 35,
+   "errors": 0,
+   "avg_ms": 21
+  },
+  {
+   "slug": "recipes",
+   "calls": 30,
+   "errors": 3,
+   "avg_ms": 18
+  },
+  {
+   "slug": "workbench",
+   "calls": 22,
+   "errors": 0,
+   "avg_ms": 1042
+  },
+  {
+   "slug": "chores",
+   "calls": 22,
+   "errors": 0,
+   "avg_ms": 11
+  },
+  {
+   "slug": "ledger",
+   "calls": 21,
+   "errors": 0,
+   "avg_ms": 42
+  },
+  {
+   "slug": "weather",
+   "calls": 16,
+   "errors": 0,
+   "avg_ms": 27
+  },
+  {
+   "slug": "trips",
+   "calls": 15,
+   "errors": 4,
+   "avg_ms": 23
+  },
+  {
+   "slug": "garden",
+   "calls": 9,
+   "errors": 0,
+   "avg_ms": 12
+  },
+  {
+   "slug": "library",
+   "calls": 7,
+   "errors": 0,
+   "avg_ms": 13
+  },
+  {
+   "slug": "photos",
+   "calls": 4,
+   "errors": 0,
+   "avg_ms": 20
+  }
+ ],
+ "agents": [
+  {
+   "name": "claude-code 2.1",
+   "calls": 87
+  },
+  {
+   "name": "codex 1.4",
+   "calls": 51
+  },
+  {
+   "name": "gemini-cli 0.9",
+   "calls": 43
+  }
+ ],
+ "saved_tokens": 127597,
+ "sessions": 46
+}

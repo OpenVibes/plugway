@@ -1,0 +1,213 @@
+{
+ "apps": [
+  {
+   "slug": "paperloft",
+   "name": "Paperloft",
+   "about": "Your notes: search, read, write and reorganise pages.",
+   "color": "#FFE14D",
+   "url": "http://127.0.0.1:8800/mcp",
+   "key_prefix": "nsk_",
+   "key_where": "Paperloft → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "texloft",
+   "name": "Texloft",
+   "about": "Your LaTeX documents: search, read, edit and build them.",
+   "color": "#9ADCF0",
+   "url": "http://127.0.0.1:8950/mcp",
+   "key_prefix": "txk_",
+   "key_where": "Texloft → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "refgrove",
+   "name": "Refgrove",
+   "about": "Your research papers: search, passages, citations and the map.",
+   "color": "#FF9DB0",
+   "url": "http://127.0.0.1:8960/mcp",
+   "key_prefix": "rgk_",
+   "key_where": "Refgrove → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "tasteful",
+   "name": "Tasteful",
+   "about": "Your taste library, so work comes out the way you like it.",
+   "color": "#B79CFF",
+   "url": "http://127.0.0.1:8820/mcp",
+   "key_prefix": "tsk_",
+   "key_where": "Tasteful → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "daytrail",
+   "name": "Daytrail",
+   "about": "What got made each day, and who or which agent made it.",
+   "color": "#E3C08D",
+   "url": "http://127.0.0.1:8940/mcp",
+   "key_prefix": "dtk_",
+   "key_where": "Daytrail → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "smartmail",
+   "name": "Ping Mail",
+   "about": "The inbox your agents write to: send, ask and read replies.",
+   "color": "#22C7B8",
+   "url": "http://127.0.0.1:8770/mcp",
+   "key_prefix": "smk_",
+   "key_where": "Ping Mail → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "smartshop",
+   "name": "SmartShop",
+   "about": "Shopping boards with every store's price on one card.",
+   "color": "#FFB02E",
+   "url": "http://127.0.0.1:8910/mcp",
+   "key_prefix": "shk_",
+   "key_where": "SmartShop → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "webyard",
+   "name": "WebYard",
+   "about": "Every web app on your server and whether it is up.",
+   "color": "#4C8DFF",
+   "url": "http://127.0.0.1:8780/mcp",
+   "key_prefix": "wyk_",
+   "key_where": "WebYard → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "webhand",
+   "name": "Webhand",
+   "about": "Browsers agents can use while you watch.",
+   "color": "#7B61FF",
+   "url": "http://127.0.0.1:8990/mcp",
+   "key_prefix": "whk_",
+   "key_where": "Webhand → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "smartlab",
+   "name": "Smart Lab",
+   "about": "Notebooks, runs and trained models.",
+   "color": "#FF6A2B",
+   "url": "http://127.0.0.1:8900/mcp",
+   "key_prefix": "slk_",
+   "key_where": "Smart Lab → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "printify",
+   "name": "Printify",
+   "about": "Merge, edit and print documents.",
+   "color": "#FF7A45",
+   "url": "http://127.0.0.1:8810/mcp",
+   "key_prefix": "pfk_",
+   "key_where": "Printify → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "surflex",
+   "name": "Surflex",
+   "about": "Your films, shows and home videos.",
+   "color": "#E94B5A",
+   "url": "http://127.0.0.1:8830/mcp",
+   "key_prefix": "sfk_",
+   "key_where": "Surflex → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "reelwell",
+   "name": "Reelwell",
+   "about": "Your rendered videos, grouped into projects with versions.",
+   "color": "#22D3A6",
+   "url": "http://127.0.0.1:8880/mcp",
+   "key_prefix": "rwk_",
+   "key_where": "Reelwell → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "appyard",
+   "name": "AppYard",
+   "about": "Your own app store: versions, uploads and installs.",
+   "color": "#E5398A",
+   "url": "http://127.0.0.1:8860/mcp",
+   "key_prefix": "ayk_",
+   "key_where": "AppYard → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "icon-gallery",
+   "name": "Icon Gallery",
+   "about": "Icons, wallpapers, images and frames.",
+   "color": "#F2B632",
+   "url": "http://127.0.0.1:8870/mcp",
+   "key_prefix": "igk_",
+   "key_where": "Icon Gallery → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "pingset",
+   "name": "Pingset",
+   "about": "Your chats and calls: read and send messages.",
+   "color": "#14B8A6",
+   "url": "http://127.0.0.1:8850/mcp",
+   "key_prefix": "psk_",
+   "key_where": "Pingset → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "hookmill",
+   "name": "Hookmill",
+   "about": "Post ideas, drafts and a calendar from the day's work.",
+   "color": "#EDE35B",
+   "url": "http://127.0.0.1:8930/mcp",
+   "key_prefix": "hmk_",
+   "key_where": "Hookmill → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "meme-server",
+   "name": "Meme Server",
+   "about": "Memes: templates, captions and finished pictures.",
+   "color": "#FF8FC7",
+   "url": "http://127.0.0.1:8740/mcp",
+   "key_prefix": "mmk_",
+   "key_where": "Meme Server → Settings → AI access",
+   "found": false,
+   "plugged": false
+  },
+  {
+   "slug": "juice",
+   "name": "Juice",
+   "about": "How much of each AI plan's limit is left.",
+   "color": "#FFC24B",
+   "url": "http://127.0.0.1:8980/mcp",
+   "key_prefix": "juk_",
+   "key_where": "Juice → Settings → AI access",
+   "found": false,
+   "plugged": false
+  }
+ ]
+}

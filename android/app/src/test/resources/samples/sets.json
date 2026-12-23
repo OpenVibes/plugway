@@ -1,0 +1,17 @@
+{
+ "sets": [
+  {
+   "id": 1,
+   "name": "Cooking",
+   "apps": [
+    "recipes",
+    "weather"
+   ],
+   "on": false,
+   "on_since": null,
+   "idle_minutes": 120,
+   "last_call_at": "2026-12-23T04:07:59Z",
+   "ends_at": null
+  }
+ ]
+}

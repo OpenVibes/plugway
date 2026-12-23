@@ -1,0 +1,67 @@
+{
+ "profiles": [
+  {
+   "id": 1,
+   "name": "Everyday",
+   "is_default": true,
+   "mode": "compact",
+   "apps": "all",
+   "set_id": null,
+   "read_only": false,
+   "wake": {},
+   "pins": [
+    "postbox.search_mail"
+   ],
+   "keys": 1,
+   "policies": 3,
+   "tokens": {
+    "instructions": 374,
+    "tools": 525,
+    "total": 899,
+    "direct": 4632
+   }
+  },
+  {
+   "id": 2,
+   "name": "Kitchen helper",
+   "is_default": false,
+   "mode": "direct",
+   "apps": [
+    "recipes",
+    "garden",
+    "chores"
+   ],
+   "set_id": null,
+   "read_only": false,
+   "wake": {},
+   "pins": [],
+   "keys": 1,
+   "policies": 0,
+   "tokens": {
+    "instructions": 218,
+    "tools": 1616,
+    "total": 1834,
+    "direct": 1405
+   }
+  },
+  {
+   "id": 3,
+   "name": "Look, don't touch",
+   "is_default": false,
+   "mode": "compact",
+   "apps": "all",
+   "set_id": null,
+   "read_only": true,
+   "wake": {},
+   "pins": [],
+   "keys": 1,
+   "policies": 0,
+   "tokens": {
+    "instructions": 374,
+    "tools": 450,
+    "total": 824,
+    "direct": 4632
+   }
+  }
+ ]
+}

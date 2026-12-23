@@ -1,0 +1,265 @@
+{
+ "items": [
+  {
+   "id": 26,
+   "at": "2026-12-21T04:07:52Z",
+   "who": "Claude Code",
+   "via": "mcp",
+   "text": "Changed the note about Trips.",
+   "app": "trips",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 25,
+   "at": "2026-12-18T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Changed the profile Everyday (pins).",
+   "app": null,
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 24,
+   "at": "2026-12-17T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "workbench.deploy in Everyday: block.",
+   "app": "workbench",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 23,
+   "at": "2026-12-14T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Changed 2 tool rules in Everyday.",
+   "app": "postbox",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 22,
+   "at": "2026-12-10T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Made the key Morning summary (agent).",
+   "app": null,
+   "undoable": false,
+   "undone": false
+  },
+  {
+   "id": 21,
+   "at": "2026-12-10T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Made the key Kitchen tablet (agent).",
+   "app": null,
+   "undoable": false,
+   "undone": false
+  },
+  {
+   "id": 20,
+   "at": "2026-12-10T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Made the key Claude Code (agent).",
+   "app": null,
+   "undoable": false,
+   "undone": false
+  },
+  {
+   "id": 19,
+   "at": "2026-12-10T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Made the profile Look, don't touch.",
+   "app": null,
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 18,
+   "at": "2026-12-10T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Made the profile Kitchen helper.",
+   "app": null,
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 17,
+   "at": "2026-12-10T04:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Changed the instructions for agents.",
+   "app": null,
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 16,
+   "at": "2026-12-09T05:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Workbench is now on demand.",
+   "app": "workbench",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 15,
+   "at": "2026-12-09T05:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Changed Workbench (wake rule).",
+   "app": "workbench",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 14,
+   "at": "2026-12-09T05:07:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Workbench.",
+   "app": "workbench",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 13,
+   "at": "2026-12-09T05:01:12Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Postbox.",
+   "app": "postbox",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 12,
+   "at": "2026-12-09T04:54:32Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Weather.",
+   "app": "weather",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 11,
+   "at": "2026-12-09T04:47:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Chores.",
+   "app": "chores",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 10,
+   "at": "2026-12-09T04:41:12Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Photos.",
+   "app": "photos",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 9,
+   "at": "2026-12-09T04:34:32Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Library is now off.",
+   "app": "library",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 8,
+   "at": "2026-12-09T04:34:32Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Library.",
+   "app": "library",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 7,
+   "at": "2026-12-09T04:27:52Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Trips.",
+   "app": "trips",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 6,
+   "at": "2026-12-09T04:21:12Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Ledger is now on demand.",
+   "app": "ledger",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 5,
+   "at": "2026-12-09T04:21:12Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Ledger.",
+   "app": "ledger",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 4,
+   "at": "2026-12-09T04:14:32Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Garden is now on demand.",
+   "app": "garden",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 3,
+   "at": "2026-12-09T04:14:32Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Garden.",
+   "app": "garden",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 2,
+   "at": "2026-12-09T04:07:51Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Recipes is now on demand.",
+   "app": "recipes",
+   "undoable": true,
+   "undone": false
+  },
+  {
+   "id": 1,
+   "at": "2026-12-09T04:07:51Z",
+   "who": "Mina",
+   "via": "web",
+   "text": "Plugged in Recipes.",
+   "app": "recipes",
+   "undoable": true,
+   "undone": false
+  }
+ ],
+ "next_before": null
+}

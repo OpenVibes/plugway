@@ -1,0 +1,725 @@
+{
+ "calls": [
+  {
+   "id": 369,
+   "at": "2026-12-23T04:08:06Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "postbox",
+   "tool": "search_mail",
+   "ref": "postbox.search_mail",
+   "args": "query: library",
+   "ms": 4,
+   "chars": 39,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 368,
+   "at": "2026-12-23T04:07:59Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "weather",
+   "tool": "forecast",
+   "ref": "weather.forecast",
+   "args": "place: Lindau, days: 2",
+   "ms": 3,
+   "chars": 46,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 367,
+   "at": "2026-12-23T03:18:23Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "chores",
+   "tool": "list_chores",
+   "ref": "chores.list_chores",
+   "args": "",
+   "ms": 7,
+   "chars": 162,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 366,
+   "at": "2026-12-23T02:51:00Z",
+   "agent": "gemini-cli 0.9",
+   "key": {
+    "id": 2,
+    "name": "Kitchen tablet"
+   },
+   "app": "chores",
+   "tool": "mark_done",
+   "ref": "chores.mark_done",
+   "args": "chore: Bins out",
+   "ms": 7,
+   "chars": 21,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 365,
+   "at": "2026-12-23T02:29:17Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "chores",
+   "tool": "list_chores",
+   "ref": "chores.list_chores",
+   "args": "",
+   "ms": 10,
+   "chars": 165,
+   "status": "ok",
+   "message": null,
+   "note": "woke Chores in 2.0 s"
+  },
+  {
+   "id": 364,
+   "at": "2026-12-23T02:27:27Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "ledger",
+   "tool": "search_transactions",
+   "ref": "ledger.search_transactions",
+   "args": "query: groceries, month: 11",
+   "ms": 40,
+   "chars": 1147,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 363,
+   "at": "2026-12-23T02:27:26Z",
+   "agent": "gemini-cli 0.9",
+   "key": {
+    "id": 2,
+    "name": "Kitchen tablet"
+   },
+   "app": "recipes",
+   "tool": "search_recipes",
+   "ref": "recipes.search_recipes",
+   "args": "query: quick",
+   "ms": 29,
+   "chars": 135,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 362,
+   "at": "2026-12-23T01:50:14Z",
+   "agent": "gemini-cli 0.9",
+   "key": {
+    "id": 2,
+    "name": "Kitchen tablet"
+   },
+   "app": "recipes",
+   "tool": "search_recipes",
+   "ref": "recipes.search_recipes",
+   "args": "query: quick",
+   "ms": 16,
+   "chars": 150,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 361,
+   "at": "2026-12-23T00:58:43Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "postbox",
+   "tool": "list_unread",
+   "ref": "postbox.list_unread",
+   "args": "",
+   "ms": 13,
+   "chars": 46,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 360,
+   "at": "2026-12-23T00:34:27Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "trips",
+   "tool": "get_trip",
+   "ref": "trips.get_trip",
+   "args": "trip: Winter cabin",
+   "ms": 25,
+   "chars": 56,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 359,
+   "at": "2026-12-22T23:16:29Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "library",
+   "tool": "search_books",
+   "ref": "library.search_books",
+   "args": "query: Ines",
+   "ms": 19,
+   "chars": 75,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 358,
+   "at": "2026-12-22T22:39:14Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "trips",
+   "tool": "get_trip",
+   "ref": "trips.get_trip",
+   "args": "trip: Winter cabin",
+   "ms": 14,
+   "chars": 54,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 357,
+   "at": "2026-12-22T22:36:04Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "workbench",
+   "tool": "run_tests",
+   "ref": "workbench.run_tests",
+   "args": "project: birdhouse",
+   "ms": 805,
+   "chars": 19,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 356,
+   "at": "2026-12-22T22:31:08Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "weather",
+   "tool": "forecast",
+   "ref": "weather.forecast",
+   "args": "place: Lindau, days: 2",
+   "ms": 23,
+   "chars": 65,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 355,
+   "at": "2026-12-22T21:47:14Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "chores",
+   "tool": "list_chores",
+   "ref": "chores.list_chores",
+   "args": "",
+   "ms": 15,
+   "chars": 183,
+   "status": "ok",
+   "message": null,
+   "note": "woke Chores in 1.8 s"
+  },
+  {
+   "id": 354,
+   "at": "2026-12-22T21:45:09Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "chores",
+   "tool": "list_chores",
+   "ref": "chores.list_chores",
+   "args": "",
+   "ms": 15,
+   "chars": 189,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 353,
+   "at": "2026-12-22T21:27:45Z",
+   "agent": "gemini-cli 0.9",
+   "key": {
+    "id": 2,
+    "name": "Kitchen tablet"
+   },
+   "app": "garden",
+   "tool": "what_to_water",
+   "ref": "garden.what_to_water",
+   "args": "",
+   "ms": 13,
+   "chars": 137,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 352,
+   "at": "2026-12-22T21:19:01Z",
+   "agent": "gemini-cli 0.9",
+   "key": {
+    "id": 2,
+    "name": "Kitchen tablet"
+   },
+   "app": "recipes",
+   "tool": "search_recipes",
+   "ref": "recipes.search_recipes",
+   "args": "query: quick",
+   "ms": 30,
+   "chars": 123,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 351,
+   "at": "2026-12-22T21:03:07Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "postbox",
+   "tool": "read_message",
+   "ref": "postbox.read_message",
+   "args": "id: m1",
+   "ms": 28,
+   "chars": 101,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 350,
+   "at": "2026-12-22T20:30:55Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "postbox",
+   "tool": "list_unread",
+   "ref": "postbox.list_unread",
+   "args": "",
+   "ms": 18,
+   "chars": 46,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 349,
+   "at": "2026-12-22T20:16:20Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "ledger",
+   "tool": "search_transactions",
+   "ref": "ledger.search_transactions",
+   "args": "query: groceries, month: 11",
+   "ms": 30,
+   "chars": 758,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 348,
+   "at": "2026-12-22T19:41:17Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "weather",
+   "tool": "forecast",
+   "ref": "weather.forecast",
+   "args": "place: Lindau, days: 2",
+   "ms": 15,
+   "chars": 69,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 347,
+   "at": "2026-12-22T19:27:02Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "weather",
+   "tool": "forecast",
+   "ref": "weather.forecast",
+   "args": "place: Lindau, days: 2",
+   "ms": 39,
+   "chars": 63,
+   "status": "ok",
+   "message": null,
+   "note": "woke Weather in 2.4 s"
+  },
+  {
+   "id": 346,
+   "at": "2026-12-22T19:25:47Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "ledger",
+   "tool": "search_transactions",
+   "ref": "ledger.search_transactions",
+   "args": "query: groceries, month: 11",
+   "ms": 54,
+   "chars": 983,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 345,
+   "at": "2026-12-22T19:24:36Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "trips",
+   "tool": "get_trip",
+   "ref": "trips.get_trip",
+   "args": "trip: Winter cabin",
+   "ms": 21,
+   "chars": 61,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 344,
+   "at": "2026-12-22T19:00:25Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "workbench",
+   "tool": "run_tests",
+   "ref": "workbench.run_tests",
+   "args": "project: birdhouse",
+   "ms": 1235,
+   "chars": 20,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 343,
+   "at": "2026-12-22T18:29:35Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "trips",
+   "tool": "get_trip",
+   "ref": "trips.get_trip",
+   "args": "trip: Winter cabin",
+   "ms": 20,
+   "chars": 67,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 342,
+   "at": "2026-12-22T18:27:23Z",
+   "agent": "gemini-cli 0.9",
+   "key": {
+    "id": 2,
+    "name": "Kitchen tablet"
+   },
+   "app": "recipes",
+   "tool": "shopping_list",
+   "ref": "recipes.shopping_list",
+   "args": "recipes: [\"Chickpea curry\",\"Plum cake\"]",
+   "ms": 22,
+   "chars": 237,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 341,
+   "at": "2026-12-22T17:46:04Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "trips",
+   "tool": "get_trip",
+   "ref": "trips.get_trip",
+   "args": "trip: Winter cabin",
+   "ms": 11,
+   "chars": 77,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 340,
+   "at": "2026-12-22T17:39:28Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "workbench",
+   "tool": "list_projects",
+   "ref": "workbench.list_projects",
+   "args": "",
+   "ms": 18,
+   "chars": 137,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 339,
+   "at": "2026-12-22T17:25:51Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "weather",
+   "tool": "forecast",
+   "ref": "weather.forecast",
+   "args": "place: Lindau, days: 2",
+   "ms": 39,
+   "chars": 59,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 338,
+   "at": "2026-12-22T17:04:29Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "postbox",
+   "tool": "read_message",
+   "ref": "postbox.read_message",
+   "args": "id: m1",
+   "ms": 27,
+   "chars": 84,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 337,
+   "at": "2026-12-22T16:45:01Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "ledger",
+   "tool": "get_month",
+   "ref": "ledger.get_month",
+   "args": "month: 11",
+   "ms": 42,
+   "chars": 180,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 336,
+   "at": "2026-12-22T15:13:42Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "postbox",
+   "tool": "list_unread",
+   "ref": "postbox.list_unread",
+   "args": "",
+   "ms": 14,
+   "chars": 50,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 335,
+   "at": "2026-12-22T14:08:18Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "postbox",
+   "tool": "list_unread",
+   "ref": "postbox.list_unread",
+   "args": "",
+   "ms": 10,
+   "chars": 42,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 334,
+   "at": "2026-12-22T03:28:26Z",
+   "agent": "codex 1.4",
+   "key": {
+    "id": 3,
+    "name": "Morning summary"
+   },
+   "app": "postbox",
+   "tool": "list_unread",
+   "ref": "postbox.list_unread",
+   "args": "",
+   "ms": 15,
+   "chars": 54,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 333,
+   "at": "2026-12-22T03:10:51Z",
+   "agent": "gemini-cli 0.9",
+   "key": {
+    "id": 2,
+    "name": "Kitchen tablet"
+   },
+   "app": "recipes",
+   "tool": "get_recipe",
+   "ref": "recipes.get_recipe",
+   "args": "name: Chickpea curry",
+   "ms": 10,
+   "chars": 137,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 332,
+   "at": "2026-12-22T02:30:18Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "workbench",
+   "tool": "run_tests",
+   "ref": "workbench.run_tests",
+   "args": "project: birdhouse",
+   "ms": 1426,
+   "chars": 23,
+   "status": "ok",
+   "message": null,
+   "note": null
+  },
+  {
+   "id": 331,
+   "at": "2026-12-22T02:15:15Z",
+   "agent": "claude-code 2.1",
+   "key": {
+    "id": 1,
+    "name": "Claude Code"
+   },
+   "app": "workbench",
+   "tool": "list_projects",
+   "ref": "workbench.list_projects",
+   "args": "",
+   "ms": 11,
+   "chars": 192,
+   "status": "ok",
+   "message": null,
+   "note": "woke Workbench in 1.2 s"
+  },
+  {
+   "id": 330,
+   "at": "2026-12-22T02:07:59Z",
+   "agent": "gemini-cli 0.9",
+   "key": {
+    "id": 2,
+    "name": "Kitchen tablet"
+   },
+   "app": "recipes",
+   "tool": "search_recipes",
+   "ref": "recipes.search_recipes",
+   "args": "query: quick",
+   "ms": 23,
+   "chars": 126,
+   "status": "ok",
+   "message": null,
+   "note": "woke Recipes in 1.6 s"
+  }
+ ],
+ "next_before": 330
+}

@@ -1,0 +1,1877 @@
+{
+ "tools": [
+  {
+   "app": "chores",
+   "name": "list_chores",
+   "ref": "chores.list_chores",
+   "title": "",
+   "description": "Open and done chores, for everyone or one person.",
+   "args": [
+    {
+     "name": "person",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 56,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 39,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-23T03:18:23Z"
+  },
+  {
+   "app": "chores",
+   "name": "mark_done",
+   "ref": "chores.mark_done",
+   "title": "",
+   "description": "Tick off a chore that is finished.",
+   "args": [
+    {
+     "name": "chore",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 53,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 9,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-23T02:51:00Z"
+  },
+  {
+   "app": "chores",
+   "name": "add_chore",
+   "ref": "chores.add_chore",
+   "title": "",
+   "description": "Add something that has to be done at home.",
+   "args": [
+    {
+     "name": "chore",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "person",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "day",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 79,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "chores",
+   "name": "assign_chore",
+   "ref": "chores.assign_chore",
+   "title": "",
+   "description": "Give a chore to somebody else.",
+   "args": [
+    {
+     "name": "chore",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "person",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 67,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "chores",
+   "name": "streaks",
+   "ref": "chores.streaks",
+   "title": "",
+   "description": "Who has done all their chores for how many weeks.",
+   "args": [],
+   "kind": "read",
+   "tokens": 40,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "chores",
+   "name": "clear_done",
+   "ref": "chores.clear_done",
+   "title": "",
+   "description": "Remove all chores that are ticked off.",
+   "args": [],
+   "kind": "danger",
+   "tokens": 39,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "garden",
+   "name": "list_beds",
+   "ref": "garden.list_beds",
+   "title": "",
+   "description": "All beds and what grows in them.",
+   "args": [],
+   "kind": "read",
+   "tokens": 37,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "garden",
+   "name": "get_plant",
+   "ref": "garden.get_plant",
+   "title": "",
+   "description": "Where a plant grows and since when.",
+   "args": [
+    {
+     "name": "plant",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 53,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "garden",
+   "name": "what_to_water",
+   "ref": "garden.what_to_water",
+   "title": "",
+   "description": "Which beds are dry and need watering today.",
+   "args": [],
+   "kind": "read",
+   "tokens": 42,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 14,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T21:27:45Z"
+  },
+  {
+   "app": "garden",
+   "name": "log_watering",
+   "ref": "garden.log_watering",
+   "title": "",
+   "description": "Note that a bed was watered.",
+   "args": [
+    {
+     "name": "bed",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "litres",
+     "type": "number",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 65,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 4,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-20T20:09:14Z"
+  },
+  {
+   "app": "garden",
+   "name": "add_plant",
+   "ref": "garden.add_plant",
+   "title": "",
+   "description": "Put a new plant in a bed.",
+   "args": [
+    {
+     "name": "bed",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "plant",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 62,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "garden",
+   "name": "harvest_history",
+   "ref": "garden.harvest_history",
+   "title": "",
+   "description": "What was picked this year, with weights.",
+   "args": [
+    {
+     "name": "year",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 56,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "garden",
+   "name": "remove_plant",
+   "ref": "garden.remove_plant",
+   "title": "",
+   "description": "Take a plant out of a bed.",
+   "args": [
+    {
+     "name": "bed",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "plant",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 63,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "ledger",
+   "name": "list_accounts",
+   "ref": "ledger.list_accounts",
+   "title": "",
+   "description": "The accounts and what is on them.",
+   "args": [],
+   "kind": "read",
+   "tokens": 39,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "ledger",
+   "name": "search_transactions",
+   "ref": "ledger.search_transactions",
+   "title": "",
+   "description": "Find payments by shop, category or month.",
+   "args": [
+    {
+     "name": "query",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "month",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "limit",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 87,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 23,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-23T02:27:27Z"
+  },
+  {
+   "app": "ledger",
+   "name": "get_month",
+   "ref": "ledger.get_month",
+   "title": "",
+   "description": "What was spent in a month, by category, next to the budget.",
+   "args": [
+    {
+     "name": "month",
+     "type": "integer",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 59,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 18,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T16:45:01Z"
+  },
+  {
+   "app": "ledger",
+   "name": "compare_months",
+   "ref": "ledger.compare_months",
+   "title": "",
+   "description": "Compare the spending of two months.",
+   "args": [
+    {
+     "name": "first",
+     "type": "integer",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "second",
+     "type": "integer",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 69,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 8,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-21T16:35:01Z"
+  },
+  {
+   "app": "ledger",
+   "name": "export_year",
+   "ref": "ledger.export_year",
+   "title": "",
+   "description": "Every payment of a year as plain text, one per line. Long.",
+   "args": [
+    {
+     "name": "year",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 58,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "ledger",
+   "name": "add_expense",
+   "ref": "ledger.add_expense",
+   "title": "",
+   "description": "Write down a payment.",
+   "args": [
+    {
+     "name": "to",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "euros",
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "category",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 76,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "ledger",
+   "name": "set_budget",
+   "ref": "ledger.set_budget",
+   "title": "",
+   "description": "Set the monthly budget of a category.",
+   "args": [
+    {
+     "name": "category",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "euros",
+     "type": "integer",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 69,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "ledger",
+   "name": "delete_transaction",
+   "ref": "ledger.delete_transaction",
+   "title": "",
+   "description": "Delete a payment from the books.",
+   "args": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 55,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "library",
+   "name": "search_books",
+   "ref": "library.search_books",
+   "title": "",
+   "description": "Search the shelves by title or author.",
+   "args": [
+    {
+     "name": "query",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 55,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 8,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T23:16:29Z"
+  },
+  {
+   "app": "library",
+   "name": "get_book",
+   "ref": "library.get_book",
+   "title": "",
+   "description": "One book: author, rating and who has it.",
+   "args": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 54,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "library",
+   "name": "list_loans",
+   "ref": "library.list_loans",
+   "title": "",
+   "description": "Books that are lent out, and to whom.",
+   "args": [],
+   "kind": "read",
+   "tokens": 39,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "library",
+   "name": "lend_book",
+   "ref": "library.lend_book",
+   "title": "",
+   "description": "Note that somebody borrows a book.",
+   "args": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "to",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 63,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "library",
+   "name": "return_book",
+   "ref": "library.return_book",
+   "title": "",
+   "description": "Note that a book came back.",
+   "args": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 52,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "library",
+   "name": "add_book",
+   "ref": "library.add_book",
+   "title": "",
+   "description": "Put a new book on the shelves.",
+   "args": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "author",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 65,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "library",
+   "name": "rate_book",
+   "ref": "library.rate_book",
+   "title": "",
+   "description": "Give a book one to five stars.",
+   "args": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "stars",
+     "type": "integer",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 65,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "library",
+   "name": "reading_stats",
+   "ref": "library.reading_stats",
+   "title": "",
+   "description": "How many books were read, by month and author.",
+   "args": [],
+   "kind": "read",
+   "tokens": 42,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "photos",
+   "name": "search_photos",
+   "ref": "photos.search_photos",
+   "title": "",
+   "description": "Search pictures by what is on them, place, person or month.",
+   "args": [
+    {
+     "name": "query",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "limit",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 75,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 9,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-21T00:57:37Z"
+  },
+  {
+   "app": "photos",
+   "name": "get_photo",
+   "ref": "photos.get_photo",
+   "title": "",
+   "description": "Look at one picture.",
+   "args": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 47,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "photos",
+   "name": "list_albums",
+   "ref": "photos.list_albums",
+   "title": "",
+   "description": "All albums and how many pictures they hold.",
+   "args": [],
+   "kind": "read",
+   "tokens": 41,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "photos",
+   "name": "find_duplicates",
+   "ref": "photos.find_duplicates",
+   "title": "",
+   "description": "Look through all pictures for doubles. Takes a while.",
+   "args": [],
+   "kind": "read",
+   "tokens": 45,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "photos",
+   "name": "create_album",
+   "ref": "photos.create_album",
+   "title": "",
+   "description": "Make a new album.",
+   "args": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "pictures",
+     "type": "string[]",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 78,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "photos",
+   "name": "add_to_album",
+   "ref": "photos.add_to_album",
+   "title": "",
+   "description": "Put pictures in an album.",
+   "args": [
+    {
+     "name": "album",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "pictures",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 73,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "photos",
+   "name": "delete_photos",
+   "ref": "photos.delete_photos",
+   "title": "",
+   "description": "Delete pictures for good.",
+   "args": [
+    {
+     "name": "ids",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 57,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "postbox",
+   "name": "search_mail",
+   "ref": "postbox.search_mail",
+   "title": "",
+   "description": "Search messages by sender, subject or words in them.",
+   "args": [
+    {
+     "name": "query",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "folder",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 73,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": true,
+   "calls_30d": 20,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-23T04:08:06Z"
+  },
+  {
+   "app": "postbox",
+   "name": "read_message",
+   "ref": "postbox.read_message",
+   "title": "",
+   "description": "Open one message.",
+   "args": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 48,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 19,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T21:03:07Z"
+  },
+  {
+   "app": "postbox",
+   "name": "list_unread",
+   "ref": "postbox.list_unread",
+   "title": "",
+   "description": "Messages that haven't been opened.",
+   "args": [],
+   "kind": "read",
+   "tokens": 38,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 27,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-23T00:58:43Z"
+  },
+  {
+   "app": "postbox",
+   "name": "send_mail",
+   "ref": "postbox.send_mail",
+   "title": "",
+   "description": "Write and send a new message.",
+   "args": [
+    {
+     "name": "to",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "subject",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 75,
+   "policy": "ask",
+   "policy_from": "profile",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "postbox",
+   "name": "reply",
+   "ref": "postbox.reply",
+   "title": "",
+   "description": "Answer a message.",
+   "args": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 56,
+   "policy": "ask",
+   "policy_from": "profile",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "postbox",
+   "name": "move_to_folder",
+   "ref": "postbox.move_to_folder",
+   "title": "",
+   "description": "Put a message in another folder.",
+   "args": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "folder",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 66,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "postbox",
+   "name": "trash_message",
+   "ref": "postbox.trash_message",
+   "title": "",
+   "description": "Throw a message away.",
+   "args": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 49,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "postbox",
+   "name": "empty_spam",
+   "ref": "postbox.empty_spam",
+   "title": "",
+   "description": "Delete everything in the spam folder.",
+   "args": [],
+   "kind": "danger",
+   "tokens": 39,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "recipes",
+   "name": "search_recipes",
+   "ref": "recipes.search_recipes",
+   "title": "",
+   "description": "Search the cookbook by dish, ingredient or tag.",
+   "args": [
+    {
+     "name": "query",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tag",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "max_minutes",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 87,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 21,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-23T02:27:26Z"
+  },
+  {
+   "app": "recipes",
+   "name": "get_recipe",
+   "ref": "recipes.get_recipe",
+   "title": "",
+   "description": "Read one recipe with its ingredients and time.",
+   "args": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 56,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 25,
+   "errors_30d": 8,
+   "last_called_at": "2026-12-22T03:10:51Z"
+  },
+  {
+   "app": "recipes",
+   "name": "scale_recipe",
+   "ref": "recipes.scale_recipe",
+   "title": "",
+   "description": "Work out the ingredients of a recipe for another number of people.",
+   "args": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "people",
+     "type": "integer",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 75,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "recipes",
+   "name": "add_recipe",
+   "ref": "recipes.add_recipe",
+   "title": "",
+   "description": "Add a new recipe to the cookbook.",
+   "args": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "ingredients",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "minutes",
+     "type": "integer",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "serves",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "tags",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 111,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "recipes",
+   "name": "edit_recipe",
+   "ref": "recipes.edit_recipe",
+   "title": "",
+   "description": "Change the ingredients or the time of a recipe.",
+   "args": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "ingredients",
+     "type": "string",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "minutes",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 88,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "recipes",
+   "name": "plan_week",
+   "ref": "recipes.plan_week",
+   "title": "",
+   "description": "Plan dinners for the coming week from the cookbook.",
+   "args": [
+    {
+     "name": "dinners",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    },
+    {
+     "name": "vegetarian",
+     "type": "boolean",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 73,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "recipes",
+   "name": "shopping_list",
+   "ref": "recipes.shopping_list",
+   "title": "",
+   "description": "Make one shopping list of groceries for several recipes.",
+   "args": [
+    {
+     "name": "recipes",
+     "type": "string[]",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 68,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 10,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T18:27:23Z"
+  },
+  {
+   "app": "recipes",
+   "name": "delete_recipe",
+   "ref": "recipes.delete_recipe",
+   "title": "",
+   "description": "Delete a recipe from the cookbook for good.",
+   "args": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 56,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "trips",
+   "name": "list_trips",
+   "ref": "trips.list_trips",
+   "title": "",
+   "description": "All journeys with their dates.",
+   "args": [],
+   "kind": "read",
+   "tokens": 37,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "trips",
+   "name": "get_trip",
+   "ref": "trips.get_trip",
+   "title": "",
+   "description": "One journey, stop by stop.",
+   "args": [
+    {
+     "name": "trip",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 50,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 21,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-23T00:34:27Z"
+  },
+  {
+   "app": "trips",
+   "name": "search_places",
+   "ref": "trips.search_places",
+   "title": "",
+   "description": "Search saved places and sights.",
+   "args": [
+    {
+     "name": "query",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 54,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "trips",
+   "name": "train_times",
+   "ref": "trips.train_times",
+   "title": "",
+   "description": "Look up trains between two places.",
+   "args": [
+    {
+     "name": "start",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "end",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "day",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 76,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 6,
+   "errors_30d": 6,
+   "last_called_at": "2026-12-21T14:33:54Z"
+  },
+  {
+   "app": "trips",
+   "name": "packing_list",
+   "ref": "trips.packing_list",
+   "title": "",
+   "description": "What to pack for a journey.",
+   "args": [
+    {
+     "name": "trip",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 52,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "trips",
+   "name": "add_stop",
+   "ref": "trips.add_stop",
+   "title": "",
+   "description": "Add a place to a journey.",
+   "args": [
+    {
+     "name": "trip",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "place",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 62,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "trips",
+   "name": "share_trip",
+   "ref": "trips.share_trip",
+   "title": "",
+   "description": "Send a journey's plan to somebody.",
+   "args": [
+    {
+     "name": "trip",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "person",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 66,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "trips",
+   "name": "cancel_trip",
+   "ref": "trips.cancel_trip",
+   "title": "",
+   "description": "Cancel a journey and delete its plan.",
+   "args": [
+    {
+     "name": "trip",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 54,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "weather",
+   "name": "current",
+   "ref": "weather.current",
+   "title": "",
+   "description": "The weather in a place right now.",
+   "args": [
+    {
+     "name": "place",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 52,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "weather",
+   "name": "forecast",
+   "ref": "weather.forecast",
+   "title": "",
+   "description": "What the weather will be like in the next days.",
+   "args": [
+    {
+     "name": "place",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "days",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 69,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 39,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-23T04:07:59Z"
+  },
+  {
+   "app": "weather",
+   "name": "rain_radar",
+   "ref": "weather.rain_radar",
+   "title": "",
+   "description": "When it will rain in the next two hours.",
+   "args": [
+    {
+     "name": "place",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 55,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "weather",
+   "name": "frost_warning",
+   "ref": "weather.frost_warning",
+   "title": "",
+   "description": "Places where it will freeze tonight.",
+   "args": [],
+   "kind": "read",
+   "tokens": 40,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "weather",
+   "name": "sun_times",
+   "ref": "weather.sun_times",
+   "title": "",
+   "description": "Sunrise and sunset today.",
+   "args": [
+    {
+     "name": "place",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 51,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "weather",
+   "name": "save_place",
+   "ref": "weather.save_place",
+   "title": "",
+   "description": "Add a place to watch.",
+   "args": [
+    {
+     "name": "place",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 50,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "list_projects",
+   "ref": "workbench.list_projects",
+   "title": "",
+   "description": "All projects and how they are doing.",
+   "args": [],
+   "kind": "read",
+   "tokens": 40,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 15,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T17:39:28Z"
+  },
+  {
+   "app": "workbench",
+   "name": "run_tests",
+   "ref": "workbench.run_tests",
+   "title": "",
+   "description": "Run a project's tests.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "only",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 65,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 25,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-22T22:36:04Z"
+  },
+  {
+   "app": "workbench",
+   "name": "build",
+   "ref": "workbench.build",
+   "title": "",
+   "description": "Build a project.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 64,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 9,
+   "errors_30d": 0,
+   "last_called_at": "2026-12-20T14:05:15Z"
+  },
+  {
+   "app": "workbench",
+   "name": "read_log",
+   "ref": "workbench.read_log",
+   "title": "",
+   "description": "The last lines of a project's log.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "lines",
+     "type": "integer",
+     "required": false,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 68,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "list_branches",
+   "ref": "workbench.list_branches",
+   "title": "",
+   "description": "The branches of a project.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "read",
+   "tokens": 54,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "start_timer",
+   "ref": "workbench.start_timer",
+   "title": "",
+   "description": "Start counting time for a project.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "write",
+   "tokens": 55,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "stop_timer",
+   "ref": "workbench.stop_timer",
+   "title": "",
+   "description": "Stop counting time.",
+   "args": [],
+   "kind": "write",
+   "tokens": 34,
+   "policy": "allow",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "deploy",
+   "ref": "workbench.deploy",
+   "title": "",
+   "description": "Put a version of a project live.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 66,
+   "policy": "block",
+   "policy_from": "profile",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  },
+  {
+   "app": "workbench",
+   "name": "wipe_cache",
+   "ref": "workbench.wipe_cache",
+   "title": "",
+   "description": "Delete a project's build cache.",
+   "args": [
+    {
+     "name": "project",
+     "type": "string",
+     "required": true,
+     "description": ""
+    }
+   ],
+   "kind": "danger",
+   "tokens": 54,
+   "policy": "ask",
+   "policy_from": "default",
+   "pinned": false,
+   "calls_30d": 0,
+   "errors_30d": 0,
+   "last_called_at": null
+  }
+ ],
+ "total": 75
+}
