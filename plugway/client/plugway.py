@@ -967,7 +967,14 @@ def open_config(agent, path):
 
 
 def agent_files(agent):
-    return [home() / p for p in AGENTS[agent][1]]
+    """An agent's config files; one that is only a link to another of them is left out."""
+    seen, out = set(), []
+    for path in (home() / p for p in AGENTS[agent][1]):
+        real = os.path.realpath(path)
+        if real not in seen:
+            seen.add(real)
+            out.append(path)
+    return out
 
 
 def installed(agent):

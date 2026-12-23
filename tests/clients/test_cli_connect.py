@@ -533,3 +533,17 @@ def test_secrets_in_odd_places_are_hidden():
     for secret in ("pa55word", "a1b2c3d4", "abc123", "zzz999", "qqq888", "rrr777", "sss666", "ttt555", "uuu444"):
         assert secret not in shown, secret
     assert "MY_TOKEN" in shown and "mcp-remote" in shown
+
+
+def test_a_config_that_links_to_the_other_one_is_handled_once(cli, standin, fake_home):
+    """Antigravity may keep one of its two files as a link to the other."""
+    real = put(fake_home, ".gemini/config/mcp_config.json", ANTIGRAVITY)
+    link = fake_home / ".gemini/antigravity/mcp_config.json"
+    link.parent.mkdir(parents=True, exist_ok=True)
+    link.symlink_to(real)
+    login(cli, standin)
+    out = cli("connect", "agy", "--key", AGENT)
+    assert "nothing changed" not in out and out.count("added plugway") == 1
+    assert link.is_symlink() and "plugway" in servers("antigravity", real)
+    cli("disconnect", "agy")
+    assert link.is_symlink() and real.read_bytes() == ANTIGRAVITY.encode()
