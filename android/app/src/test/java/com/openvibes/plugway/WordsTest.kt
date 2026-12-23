@@ -50,8 +50,10 @@ class WordsTest {
         assertEquals("Waking up. This usually takes 2.0 s.", Words.sentence(app("waking").copy(wakeMs = 2000), now, zone))
         assertEquals("Asleep since 09:00. It wakes when an agent calls it.",
             Words.sentence(app("asleep").copy(stateSince = "2026-12-23T09:00:00Z"), now, zone))
-        assertEquals("Off. No agent can wake it.", Words.sentence(app("off"), now, zone))
-        assertTrue(Words.isOn(app("down")) && !Words.isOn(app("asleep")))
+        assertEquals("Off. Its server is stopped, and no agent can wake it.", Words.sentence(app("off"), now, zone))
+        assertEquals("Hidden from agents. Its server is left as it is.", Words.sentence(app("disconnected"), now, zone))
+        assertEquals("Hidden from agents.", Words.sentence(app("disconnected").copy(transport = "stdio"), now, zone))
+        assertTrue(Words.isGiven(app("down")) && Words.isGiven(app("asleep")) && !Words.isGiven(app("off")) && !Words.isGiven(app("disconnected")))
     }
 
     @Test fun theSentenceAboveTheSockets() {

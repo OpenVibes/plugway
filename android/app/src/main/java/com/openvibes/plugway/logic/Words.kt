@@ -55,9 +55,10 @@ object Words {
 
     fun tokens(text: String): Int = (text.length + 3) / 4
 
-    fun isOn(app: App): Boolean = app.state == "on" || app.state == "waking" || app.state == "down"
+    /** Whether agents may use it at all: asleep counts, because a call wakes it. */
+    fun isGiven(app: App): Boolean = app.state != "off" && app.state != "disconnected"
 
-    private val names = mapOf("on" to "On", "waking" to "Waking up", "asleep" to "Asleep", "off" to "Off", "down" to "Down", "disconnected" to "Disconnected")
+    private val names = mapOf("on" to "On", "waking" to "Waking up", "asleep" to "Asleep", "off" to "Off", "down" to "Down", "disconnected" to "Hidden")
 
     /** The few words under a socket. */
     fun state(app: App, now: Instant): String = when {
@@ -71,15 +72,15 @@ object Words {
         val since = app.stateSince?.let { " since ${clock(it, now, zone)}" } ?: ""
         return when (app.state) {
             "on" -> when {
-                app.held -> "On$since. You switched it on, so it stays on until you switch it off."
+                app.held -> "On$since. You woke it, so it stays on until you let it sleep."
                 app.sleepsAt != null -> "On$since. Falls asleep in ${until(app.sleepsAt, now)} if no agent calls it."
                 else -> "On$since."
             }
             "waking" -> app.wakeMs?.let { "Waking up. This usually takes ${ms(it)}." } ?: "Waking up."
             "asleep" -> if (app.wakeRule == "ask") "Asleep$since. An agent that needs it asks you first." else "Asleep$since. It wakes when an agent calls it."
-            "off" -> "Off$since. No agent can wake it."
+            "off" -> "Off$since. Its server is stopped, and no agent can wake it."
             "down" -> "Down$since. ${app.error ?: "It should be on, but it doesn't answer."}"
-            else -> "Disconnected. Agents don't see it. The app itself is left as it was."
+            else -> "Hidden from agents$since." + if (app.transport == "stdio") "" else " Its server is left as it is."
         }
     }
 

@@ -92,7 +92,7 @@ export function wake(app, held) {
 }
 
 function needPower(app) {
-  if (!app.power.can) refuse(409, `Plugway can't start or stop ${app.name}. Link it to a power unit first, or use Disconnect.`);
+  if (!app.power.can) refuse(409, `Plugway can't start or stop ${app.name}. Link it to a power unit first, or hide it from agents instead.`);
 }
 function needConfirm(app, body) {
   if (app.outside_use && !body.confirm) refuse(409, `${app.name} is also used outside your agents: “${app.outside_note}” Confirm to switch it off anyway.`);

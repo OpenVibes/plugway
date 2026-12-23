@@ -29,8 +29,7 @@ import java.time.Instant
 private val modeSentences = mapOf(
     "always" to "Runs all the time and answers at once.",
     "on_demand" to "Off until an agent needs it, off again when it's quiet.",
-    "off" to "Stays off. Agents are told so.",
-    "disconnected" to "Agents don't see it. The app is left as it is.",
+    "off" to "Its server stays stopped. Agents are told so.",
 )
 
 @Composable
@@ -47,7 +46,7 @@ fun AppPage(model: Model, slug: String) {
         val tools = toolsSection(model, app)
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
             item { Head(model, app) }
-            item { Modes(model, app) }
+            if (app.mode != "disconnected") item { Modes(model, app) }
             item { Note(model, app) }
             tools()
             item { LastCalls(model, app) }
@@ -59,15 +58,15 @@ fun AppPage(model: Model, slug: String) {
 @Composable
 private fun Head(model: Model, app: App) {
     val rocker = model.rockers["app:${app.slug}"]
-    val on = rocker?.shown ?: Words.isOn(app)
+    val on = rocker?.shown ?: Words.isGiven(app)
     val waiting = rocker?.waiting == true || app.state == "waking"
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Sock(if (waiting && on) "waking" else app.state, 100.dp, Modifier.travels("face:${app.slug}"), appColor(app.color))
             Spacer(Modifier.weight(1f))
             RockerSwitch(
-                on, "${app.name}, power", { model.switchApp(app, on) },
-                waiting = waiting, dead = app.state == "down", enabled = app.state != "disconnected", big = true,
+                on, "${app.name}, agents can use it", { model.giveApp(app, on) },
+                waiting = waiting, dead = app.state == "down", big = true,
             )
             Spacer(Modifier.width(8.dp))
         }
@@ -79,10 +78,14 @@ private fun Head(model: Model, app: App) {
 @Composable
 private fun Modes(model: Model, app: App) {
     Column {
-        SectionTitle("When it runs")
+        SectionTitle("When its server runs")
+        if (!app.power.can) {
+            Hint("All the time. Plugway can only let it sleep when it's linked to a power unit, in the web app.")
+            return@Column
+        }
         Segmented(
-            listOf("always" to "Always", "on_demand" to "On demand", "off" to "Off", "disconnected" to "Disconnected"),
-            app.mode, { model.setMode(app, it) }, wrap = true,
+            listOf("always" to "Always", "on_demand" to "On demand", "off" to "Off"),
+            app.mode, { model.setMode(app, it) }, Modifier.fillMaxWidth(),
         )
         Hint(modeSentences[app.mode].orEmpty(), Modifier.padding(top = 8.dp))
         if (app.mode == "on_demand") {
@@ -95,6 +98,8 @@ private fun Modes(model: Model, app: App) {
             Segmented(choices.map { "$it" to "$it" }, "${app.idleMinutes}", { n ->
                 model.act { model.put(it.changeApp(app.slug) { put("idle_minutes", n.toInt()) }.app) }
             }, Modifier.fillMaxWidth())
+            val awake = app.state != "asleep"
+            Btn(if (awake) "Let it sleep now" else "Wake it now", { model.wakeApp(app, !awake) }, Modifier.fillMaxWidth().padding(top = 16.dp))
         }
     }
 }
@@ -160,15 +165,5 @@ private fun Connection(model: Model, app: App, detail: AppDetail?) {
             )
             if (open) Panel(Modifier.padding(top = 8.dp)) { Text(guide, style = Type.small) }
         }
-        val connected = app.mode != "disconnected"
-        Btn(
-            if (connected) "Disconnect" else "Connect",
-            { model.act { model.put(it.connect(app.slug, !connected).app) } },
-            Modifier.fillMaxWidth().padding(top = 12.dp),
-        )
-        Hint(
-            if (connected) "Disconnect hides it from agents and leaves it running." else "Connect shows it to agents again.",
-            Modifier.padding(top = 4.dp),
-        )
     }
 }

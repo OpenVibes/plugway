@@ -28,7 +28,7 @@ def test_first_account_needs_ten_characters(visit, see):
 
 def test_switch_an_app_with_the_space_bar(visit, see, power):
     page = visit()
-    rocker = power(page, "Trips")
+    rocker = power(page, "Chores")
     see(rocker).to_have_attribute("aria-checked", "false")
     rocker.focus()
     page.keyboard.press("Space")
@@ -37,29 +37,40 @@ def test_switch_an_app_with_the_space_bar(visit, see, power):
     assert rocker.get_attribute("aria-busy") == "true"
     see(rocker).to_have_attribute("aria-busy", "false")
     see(rocker).to_have_attribute("aria-checked", "true")
-    see(page.locator('.board .cell:has-text("Trips") .sock')).to_have_attribute("data-state", "on")
+    see(page.locator('.board .cell:has-text("Chores") .sock')).to_have_attribute("data-state", "asleep")
 
 
 def test_a_refused_switch_tips_back_and_says_why(visit, see, power):
     page = visit()
     rocker = power(page, "Library")
+    page.evaluate("import('/app/dev/mock.js').then(({ db }) => { db.apps = db.apps.filter((a) => a.slug !== 'library'); })")
     rocker.click()
-    see(page.locator(".toast.bad")).to_contain_text("can't start or stop Library")
+    see(page.locator(".toast.bad")).not_to_be_empty()
     see(rocker).to_have_attribute("aria-checked", "true")
     see(rocker).to_have_attribute("aria-busy", "false")
 
 
-def test_an_app_used_elsewhere_asks_first(visit, see, power):
+def test_an_app_nothing_can_stop_is_hidden_with_one_click(visit, see, power):
     page = visit()
-    rocker = power(page, "Ledger")
+    rocker = power(page, "Library")
     rocker.click()
-    see(page.get_by_role("dialog")).to_contain_text("used outside your agents")
-    page.keyboard.press("Escape")
-    see(rocker).to_have_attribute("aria-checked", "true")
-    rocker.click()
-    page.get_by_role("button", name="Switch it off").click()
+    see(page.locator('[data-slug="library"] .state')).to_have_text("Hidden from agents")
     see(rocker).to_have_attribute("aria-checked", "false")
-    see(rocker).to_have_attribute("aria-busy", "false")
+    rocker.click()
+    see(rocker).to_have_attribute("aria-checked", "true")
+    see(page.locator(".toast")).to_have_count(0)
+
+
+def test_an_app_used_elsewhere_asks_before_its_server_stops(visit, see):
+    page = visit("#/app/ledger")
+    modes = page.locator(".modes")
+    modes.locator("[data-value=off]").click()
+    see(page.get_by_role("dialog").last).to_contain_text("used outside your agents")
+    page.keyboard.press("Escape")
+    see(modes.locator("[data-value=always] input")).to_be_checked()
+    modes.locator("[data-value=off]").click()
+    page.get_by_role("button", name="Stop it").click()
+    see(page.locator(".state-line")).to_contain_text("Its server is stopped")
 
 
 def settled(page, see):

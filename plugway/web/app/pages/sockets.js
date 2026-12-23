@@ -173,7 +173,7 @@ function arrows(e) {
   const to = all[all.indexOf(from) + jump];
   if (!to) return;
   e.preventDefault();
-  const rockers = e.target.matches(".rocker") && to.querySelector(".rocker:not(:disabled)");
+  const rockers = e.target.matches(".rocker") && to.querySelector(".rocker");
   (rockers || to.querySelector("a") || to).focus();
 }
 

@@ -38,7 +38,7 @@ export function connection(app, changed) {
       return h("span", {}, app.power.unit || "Not linked", h("span", { class: "dim" }, ` · ${units.error || "The power helper isn't running."} `), h("a", { href: "#/settings" }, "Settings"));
     }
     const free = units.units.filter((u) => !u.app || u.app === app.slug);
-    return select([["", "Not linked: Plugway can't switch it"], ...free.map((u) => [u.id, `${u.name} (${u.id})`])], app.power.unit || "",
+    return select([["", "Not linked: it runs all the time"], ...free.map((u) => [u.id, `${u.name} (${u.id})`])], app.power.unit || "",
       async (unit) => { if (!(await patchApp(app, { unit }))) draw(); }, { "aria-label": "Power unit" });
   }
 
@@ -47,7 +47,7 @@ export function connection(app, changed) {
       type: "text", value: app.outside_note, maxlength: 200, placeholder: "What uses it? For example: the scanner on my phone", "aria-label": "What uses it",
       onchange: () => patchApp(app, { outside_note: what.value.trim() }), hidden: !app.outside_use,
     });
-    return h("div", { class: "stack" }, tick("Something else uses it too, so warn me before it goes off", app.outside_use, async (outside_use) => {
+    return h("div", { class: "stack" }, tick("Something else uses it too, so warn me before its server stops", app.outside_use, async (outside_use) => {
       what.hidden = !outside_use;
       await patchApp(app, { outside_use });
     }), what);

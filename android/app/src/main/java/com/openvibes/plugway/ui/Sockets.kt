@@ -97,7 +97,7 @@ private val TileHeight = 172.dp
 @Composable
 private fun SocketTile(model: Model, app: App, modifier: Modifier) {
     val rocker = model.rockers["app:${app.slug}"]
-    val on = rocker?.shown ?: Words.isOn(app)
+    val on = rocker?.shown ?: Words.isGiven(app)
     val waiting = rocker?.waiting == true || app.state == "waking"
     Column(
         modifier.opens("app:${app.slug}").clip(TileShape).background(skin.panel).border(1.dp, skin.line, TileShape)
@@ -118,8 +118,8 @@ private fun SocketTile(model: Model, app: App, modifier: Modifier) {
         )
         Spacer(Modifier.weight(1f))
         RockerSwitch(
-            on, "${app.name}, power", { model.switchApp(app, on) },
-            waiting = waiting, dead = app.state == "down", enabled = app.state != "disconnected",
+            on, "${app.name}, agents can use it", { model.giveApp(app, on) },
+            waiting = waiting, dead = app.state == "down",
         )
     }
 }

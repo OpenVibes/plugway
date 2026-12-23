@@ -29,7 +29,7 @@ ADDRESS = ("transport", "url", "auth", "header_name", "secret", "command", "args
 SAID = {"about_by": None, "mode_before": None, "held": None, "secret": "key", "env": "environment", "url": "address", "args": "command",
         "header_name": "header", "wake_rule": "wake rule", "idle_minutes": "quiet minutes", "unit": "power unit",
         "outside_use": "outside use", "outside_note": "outside use"}
-MODE_SAID = {"always": "always on", "on_demand": "on demand", "off": "off", "disconnected": "disconnected"}
+MODE_SAID = {"always": "always on", "on_demand": "on demand", "off": "off", "disconnected": "hidden from agents"}
 
 
 class Ops:
@@ -145,7 +145,7 @@ class Ops:
             raise Invalid("The mode is always, on_demand, off or disconnected.")
         if mode in ("off", "on_demand"):
             if not self.control.can(app):
-                raise Conflict(f"Plugway can't start or stop {app['name']}. Link it to a power unit first, or use Disconnect.")
+                raise Conflict(f"Plugway can't start or stop {app['name']}. Link it to a power unit first, or hide it from agents instead.")
             self._outside(app, confirm)
         if mode == "always" and app.get("id") and app["state"] not in ("on", "down"):
             self.may_start(app, who)
@@ -225,7 +225,7 @@ class Ops:
         if new.get("mode") is not None and new["mode"] != app["mode"]:
             fields |= self._mode({**app, **fields}, new["mode"], bool(new.get("confirm")), who)
         elif not self.control.can({**app, **fields}) and app["mode"] in ("off", "on_demand"):
-            raise Conflict(f"Without a power unit {app['name']} can't be {MODE_SAID[app['mode']]}. Choose always on or disconnect it first.")
+            raise Conflict(f"Without a power unit {app['name']} can't be {MODE_SAID[app['mode']]}. Choose always on or hide it from agents first.")
         fields = {k: v for k, v in fields.items() if app[k] != v}
         moved = bool(set(fields) & set(ADDRESS))
         reading = None
@@ -263,22 +263,22 @@ class Ops:
             mode = "always"
         if mode == "always":
             self.may_start(app, who)
-        return await self._save(app, {"mode": mode, "mode_before": None}, who, f"Connected {app['name']}.")
+        return await self._save(app, {"mode": mode, "mode_before": None}, who, f"Switched {app['name']} on for agents.")
 
     async def disconnect(self, ref: int | str, who: Actor) -> dict[str, Any]:
         app = self.apps.get(ref)
         if app["mode"] == "disconnected":
             return app
         self.approvals.expire("app_id=?", app["id"])
-        return await self._save(app, {"mode": "disconnected", "mode_before": app["mode"], "held": 0}, who, f"Disconnected {app['name']}.")
+        return await self._save(app, {"mode": "disconnected", "mode_before": app["mode"], "held": 0}, who, f"Hid {app['name']} from agents.")
 
     async def power(self, ref: int | str, on: bool, confirm: bool, who: Actor) -> dict[str, Any]:
-        """The rocker switch. An app that was always on and is switched off by hand is off until it is switched on again."""
+        """Starts or stops its server. An app that was always on and is switched off by hand is off until it is switched on again."""
         app = self.apps.get(ref)
         if app["mode"] == "disconnected":
-            raise Conflict(f"{app['name']} is disconnected. Connect it first.")
+            raise Conflict(f"{app['name']} is hidden from agents. Switch it on for them first.")
         if not self.control.can(app):
-            raise Conflict(f"Plugway can't start or stop {app['name']}. Link it to a power unit first, or use Disconnect.")
+            raise Conflict(f"Plugway can't start or stop {app['name']}. Link it to a power unit first, or hide it from agents instead.")
         if on:
             self.may_start(app, who)
             fields = {"mode": "always", "mode_before": None} if app["mode_before"] == "always" else {"held": int(app["mode"] != "always")}
@@ -302,7 +302,7 @@ class Ops:
     async def refresh(self, ref: int | str, who: Actor) -> tuple[dict[str, Any], list[str], list[str]]:
         app = self.apps.get(ref)
         if app["mode"] == "disconnected":
-            raise Conflict(f"{app['name']} is disconnected. Connect it first.")
+            raise Conflict(f"{app['name']} is hidden from agents. Switch it on for them first.")
         if self.control.state(app) in ("asleep", "off") and (app["transport"] == "http" or app["wake_rule"] == "ask"):
             raise Conflict(f"{app['name']} is {self.control.state(app)}. Switch it on first, then refresh.")
         added, removed = self.apps.store_reading(app["id"], await self._read(app))

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1
+
+- An app's switch now decides whether agents can use it, and leaves its server running. It used to stop the server, and
+  did nothing but complain for apps that Plugway can't start or stop. An app that is asleep keeps its switch on, because a
+  call wakes it.
+- When its server runs (always, on demand, off) is a separate choice on the app's page, shown only for apps linked to a
+  power unit, with a button to wake it or let it sleep right now.
+- "Disconnected" is now called "Hidden from agents". The API keeps its names.
+
 ## 0.1.0
 
 The first version.

@@ -40,10 +40,11 @@ export function minutes(n) {
   return n % 60 ? `${Math.floor(n / 60)} h ${n % 60} min` : `${n / 60} h`;
 }
 
-export const isOn = (app) => ["on", "waking", "down"].includes(app.state);
+// Whether agents may use it at all: asleep counts, because a call wakes it.
+export const isGiven = (app) => !["off", "disconnected"].includes(app.state);
 
 export const STATE_NAMES = {
-  on: "On", waking: "Waking up", asleep: "Asleep", off: "Off", down: "Down", disconnected: "Disconnected",
+  on: "On", waking: "Waking up", asleep: "Asleep", off: "Off", down: "Down", disconnected: "Hidden from agents",
 };
 
 export function stateWords(app) {
@@ -58,7 +59,7 @@ export function stateSentence(app) {
   switch (app.state) {
     case "on":
       if (app.error) return `On${since}. ${app.error}`;
-      if (app.held) return `On${since}. You switched it on, so it stays on until you switch it off.`;
+      if (app.held) return `On${since}. You woke it, so it stays on until you let it sleep.`;
       if (app.sleeps_at) return `On${since}. Falls asleep in ${until(app.sleeps_at)} if no agent calls it.`;
       return `On${since}.`;
     case "waking":
@@ -67,8 +68,8 @@ export function stateSentence(app) {
       return app.wake_rule === "ask"
         ? `Asleep${since}. An agent that needs it asks you first.`
         : `Asleep${since}. It wakes when an agent calls it.`;
-    case "off": return `Off${since}. No agent can wake it.`;
+    case "off": return `Off${since}. Its server is stopped, and no agent can wake it.`;
     case "down": return `Down${since}. ${app.error || "It should be on, but it doesn't answer."}`;
-    default: return "Disconnected. Agents don't see it. The app itself is left as it was.";
+    default: return `Hidden from agents${since}.${app.transport === "stdio" ? "" : " Its server is left as it is."}`;
   }
 }

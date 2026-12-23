@@ -11,8 +11,9 @@ task needs two of them.
 
 One plug. Agents connect only to Plugway. It tells them in a few lines which apps exist and what your standing instructions are, and gives
 them six tools: see the apps, ask for the ones a task needs, find a tool, read its details, call it, read an app's guide. The keys live in Plugway.
-Each agent's key has a profile: which apps, which tools, and which of them ask you first. And each app has a switch: always on, on
-demand (off until an agent needs it, off again after 15 quiet minutes), off, or disconnected.
+Each agent's key has a profile: which apps, which tools, and which of them ask you first. And each app has a switch: agents can use
+it, or it's hidden from them. The switch never stops the app's server. That is a separate choice, for apps linked to a power unit: always on, on
+demand (off until an agent needs it, off again after 15 quiet minutes) or off.
 
 ## The web app (`/app/`)
 
@@ -21,14 +22,14 @@ approvals, and the account menu (Instructions, Import, Activity, Settings, Trash
 Everything updates live from `/events`; nothing needs a reload. Every page has its own address (`#/app/texloft`).
 
 1. **Sockets** (home). The extension board: a grid of small sockets, about 150 px, each with Sock's face in its state, the app's name, its colour as
-   the plug's collar, the state in words ("Asleep", "On · sleeps in 12 min"), and its rocker switch. Clicking the rocker switches power; clicking the socket opens it from
+   the plug's collar, the state in words ("Asleep", "On · sleeps in 12 min"), and its rocker switch. Clicking the rocker hides the app from agents or gives it back; clicking the socket opens it from
    where it sits into its details (see `motion-patterns`, "a tile that opens into its details"). Above the grid one sentence with the numbers: "9 apps,
    4 awake. Your agents start with 940 tokens instead of 31,200." Filters (All, On, Asleep, Off, Trouble) dim and sink the rest; they don't reshuffle.
    A last empty socket with a dashed outline is **Plug in an app**.
-2. **An app.** Its state and since when, the big rocker, and the four modes as a segmented choice with one sentence each. For On demand: the wake rule (by itself / ask me first)
-   and the quiet minutes. Your note for agents (edited in place). Its tools, grouped read / write / danger, each with Allow / Ask / Block for the chosen profile, its token cost and how often it was called.
-   What it costs loaded directly against through Plugway. Connection: address, key ("ends in x9Qz", Replace), power unit, "used outside agents" and what for. The app's own instructions. Its last calls. Refresh, Disconnect, Unplug.
-   Choosing On demand or Off for an app that is used outside agents shows a plain warning and offers Disconnect instead.
+2. **An app.** Its state and since when, the big rocker, and when its server runs: three modes as a segmented choice with one sentence each, or one sentence when Plugway can't start or stop it.
+   For On demand: the wake rule (by itself / ask me first), the quiet minutes, and a button to wake it or let it sleep now. Your note for agents (edited in place). Its tools, grouped read / write / danger, each with Allow / Ask / Block for the chosen profile, its token cost and how often it was called.
+   What it costs loaded directly against through Plugway. Connection: address, key ("ends in x9Qz", Replace), power unit, "used outside agents" and what for. The app's own instructions. Its last calls. Refresh, Unplug.
+   Choosing On demand or Off for an app that is used outside agents shows a plain warning and offers to hide it from agents instead.
 3. **Plug in an app.** Three ways in one sheet: *Found on this server* (the catalogue, found ones first; needs only the key), *By address* (URL, how the key is sent, key), *By command* (`npx …`, environment variables).
    **Test** reads it before saving and shows its name, tool count and cost.
 4. **Sets.** Each set is a small extension board of its own with its plugs and one big rocker: "Paper: Texloft, Refgrove, Paperloft." Make, rename, add and remove apps by dragging or by ticking. Shows when it will switch itself off.
@@ -50,7 +51,7 @@ For the three things you want away from the desk: answer an approval, switch som
 
 - Bottom tabs: **Sockets**, **Approvals** (with a count), **Sets**, **Log**, **You**.
 - First start: the server's address (typed, never built in; remembered), sign in. Clear message when the network isn't reachable ("Is Tailscale on?").
-- **Sockets:** the same sockets in a grid of three, rocker switches, pull to refresh. An app's page: modes, wake rule, quiet minutes, note, tools with their policies for a profile, last calls, disconnect. Plug in by address and key too.
+- **Sockets:** the same sockets in a grid of three, rocker switches, pull to refresh. An app's page: modes, wake rule, quiet minutes, note, tools with their policies for a profile, last calls. Plug in by address and key too.
 - **Approvals:** cards with the same four answers; swipe is not used for answers. History below.
 - **Sets**, **Log** with Usage, and under **You**: keys (make, revoke; share the setup text), profiles (view, read-only switch, mode, apps), instructions (edit), activity with Undo, theme, notifications, server, sign out.
 - **Notifications** come from the app's own server only: a WorkManager check of `/feed` every 15 minutes, and an optional **Stay connected** foreground service that reads it every 15 seconds for instant approvals. Channels: *Approvals* (sound), *App trouble* (quiet), *Stay connected* (silent).
@@ -59,7 +60,7 @@ For the three things you want away from the desk: answer an approval, switch som
 
 ## Words used on screen
 
-plug in / unplug (add / remove), switch on / off (power), connect / disconnect (visible to agents or not), asleep / awake, wakes by itself / asks me first, quiet minutes (idle time), agents, keys, profiles, sets.
+plug in / unplug (add / remove), switch on / off (agents can use it, or it's hidden from them), always on / on demand / off (when its server runs), asleep / awake, wakes by itself / asks me first, quiet minutes (idle time), agents, keys, profiles, sets.
 Never "server instance", "endpoint", "resource".
 
 ## Left out of 0.1 on purpose

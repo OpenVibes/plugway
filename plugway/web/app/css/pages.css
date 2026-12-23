@@ -14,7 +14,7 @@
 .app-nav { display: flex; align-self: flex-start; margin: -8px -14px 0 0; }
 .state-line { font-weight: 560; margin-bottom: 14px; }
 .app-view .part:nth-child(2) { margin-top: 24px; }
-.seg.modes { display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; }
+.seg.modes { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; }
 .seg.modes.two { grid-template-columns: 1fr 1fr; }
 .seg.modes span { width: 100%; padding: 10px 12px 12px; font-weight: 640; }
 .seg.modes small { display: block; margin-top: 3px; font-weight: 430; line-height: 1.4; }

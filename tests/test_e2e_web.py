@@ -1,4 +1,4 @@
-"""The ten journeys that matter most, in a real Chrome against the real server, with an agent on the other side of it.
+"""The journeys that matter most, in a real Chrome against the real server, with an agent on the other side of it.
 Skipped where Playwright or Chrome is missing."""
 
 from __future__ import annotations
@@ -65,11 +65,11 @@ def go(page, hash_: str) -> None:
 
 
 def state_of(page, slug: str):
-    return page.locator(f"[data-slug={slug}] .state")
+    return page.locator(f".board [data-slug={slug}] .state")
 
 
 def switch(page, name: str):
-    return page.get_by_role("switch", name=f"{name}, power")
+    return page.get_by_role("switch", name=re.compile(f"^{name}, "))
 
 
 def dialog(page):
@@ -169,14 +169,52 @@ def test_an_agent_wakes_an_app_and_the_switches_decide(page, agent):
     assert "lentil soup" in agent.call("recipes.search_recipes", query="lentil")
 
 
-def test_an_app_used_elsewhere_warns_before_it_goes_off(page, agent):
-    switch(page, "Photos").click()
-    see(dialog(page)).to_contain_text("outside")
-    dialog(page).get_by_role("button", name="Disconnect instead").click()
-    see(state_of(page, "photos")).to_have_text("Disconnected")
-    assert "photos" not in agent.do("apps")
+def test_the_switch_hides_an_app_and_leaves_its_server_running(page, agent):
+    """Also for an app Plugway can't start or stop: the switch is about agents, not about the server."""
+    unlinked = page.request.patch(page.url.split("/app/")[0] + "/api/v1/apps/trips", data={"unit": ""}, headers={"X-Plugway": "1"})
+    assert unlinked.json()["app"]["power"]["can"] is False
+    go(page, "#/app/trips")
+    see(page.locator(".app-view")).to_contain_text("Its server runs all the time.")
+    see(page.locator(".modes")).to_be_hidden()
+    page.keyboard.press("Escape")
+    see(page.locator("dialog[open]")).to_have_count(0)
+    for slug, name in (("photos", "Photos"), ("trips", "Trips")):
+        switch(page, name).click()
+        see(state_of(page, slug)).to_have_text("Hidden from agents")
+        see(switch(page, name)).to_have_attribute("aria-checked", "false")
+        assert slug not in agent.do("apps")
+        switch(page, name).click()
+        see(switch(page, name)).to_have_attribute("aria-checked", "true")
+        see(state_of(page, slug)).to_contain_text("On")
+        assert slug in agent.do("apps")
+    see(page.locator("#toasts .bad")).to_have_count(0)
+
+
+def test_the_switch_brings_back_an_app_whose_server_was_stopped(page, agent):
+    see(switch(page, "Library")).to_have_attribute("aria-checked", "false")
+    switch(page, "Library").click()
+    see(state_of(page, "library")).to_contain_text("On")
+    assert not agent.call("library.search_books", query="Ines").startswith("NOT DONE")
+
+
+def test_an_app_on_demand_is_woken_and_put_to_sleep_by_hand(page, agent):
+    go(page, "#/app/garden")
+    see(page.locator(".app-head").get_by_role("switch")).to_have_attribute("aria-checked", "true")
+    for button, state in (("Wake it", "You woke it"), ("Let it sleep", "Asleep")):
+        page.locator(".demand").get_by_role("button", name=button).click()
+        see(page.locator(".state-line")).to_contain_text(state)
+    see(page.locator(".app-head").get_by_role("switch")).to_have_attribute("aria-checked", "true")
+
+
+def test_an_app_used_elsewhere_warns_before_its_server_stops(page, agent):
     go(page, "#/app/photos")
-    page.get_by_role("button", name="Connect", exact=True).click()
+    page.locator(".modes [data-value=off]").click()
+    see(dialog(page).last).to_contain_text("outside")
+    dialog(page).last.get_by_role("button", name="Hide it from agents instead").click()
+    see(page.locator(".state-line")).to_contain_text("Hidden from agents")
+    see(page.locator(".modes")).to_be_hidden()
+    assert "photos" not in agent.do("apps")
+    page.locator(".app-head").get_by_role("switch").click()
     see(page.locator(".state-line")).to_contain_text("On")
     assert "photos" in agent.do("apps")
 

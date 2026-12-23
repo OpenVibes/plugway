@@ -39,7 +39,7 @@ class Scope:
         if app and self.view.sees(app["id"]):
             return app
         if app and app["mode"] == "disconnected":
-            return Wrong(f"{app['name']} is disconnected. Only the user can connect it again.", rule=True)
+            return Wrong(f"{app['name']} is hidden from agents. Only the user can switch it on again.", rule=True)
         if app:
             return Wrong(f"{app['name']} isn't in your profile.", rule=True)
         near = _nearest(ref, [a["slug"] for a in self.view.apps], 3)

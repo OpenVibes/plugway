@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import threading
 from collections.abc import Callable, Iterator
 
@@ -58,7 +59,7 @@ def see():
 
 
 def power(page, name: str):
-    return page.get_by_role("switch", name=f"{name}, power")
+    return page.get_by_role("switch", name=re.compile(f"^{name}, "))
 
 
 @pytest.fixture(name="power")

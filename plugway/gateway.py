@@ -169,7 +169,7 @@ class Gateway:
         if state == "off" or not self.control.may_use(app):
             raise Refused(f"{app['name']} is switched off. Only the user can switch it on.")
         if state == "disconnected":
-            raise Refused(f"{app['name']} is disconnected. Only the user can connect it again.")
+            raise Refused(f"{app['name']} is hidden from agents. Only the user can switch it on again.")
 
     async def _wake(self, run: Run) -> None:
         if self.control.state(run.app) not in ("asleep", "waking"):

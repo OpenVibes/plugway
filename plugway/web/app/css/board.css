@@ -52,7 +52,6 @@
 .rocker.dead[aria-checked="true"] .rocker-lamp { background: var(--rocker-ink); }
 .rocker[aria-busy="true"] .rocker-lamp { animation: wait-lamp 1.2s ease-in-out infinite; }
 .rocker:active .rocker-body { transition-duration: .08s; }
-.rocker:disabled { opacity: .4; cursor: default; }
 @keyframes wait-lamp { 0%, 100% { background: #ffa63d; } 50% { background: #6e4b48; } }
 
 /* the board */

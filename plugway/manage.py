@@ -59,7 +59,7 @@ class Manage:
             schema("app", app=APP, name=STR, about=STR, url=STR, key=STR, header_name=STR, color=STR, unit=STR, idle_minutes=INT,
                    wake_rule={"type": "string", "enum": ["auto", "ask"]}), self._update_app)
         add("remove_app", "Unplug an app. It stays in the trash for 30 days.", "danger", schema("app", app=APP), self._remove_app)
-        add("connect_app", "Let agents see a disconnected app again.", "write", schema("app", app=APP), self._connect)
+        add("connect_app", "Let agents see a hidden app again.", "write", schema("app", app=APP), self._connect)
         add("disconnect_app", "Hide an app from all agents without stopping its server.", "write", schema("app", app=APP), self._disconnect)
         add("power_app", "Switch an app's server on or off.", "write", schema("app on", app=APP, on=BOOL, confirm=CONFIRM), self._power)
         add("set_power_mode", "Choose when an app runs: always, on_demand (off until it's needed) or off.", "write",
@@ -103,11 +103,11 @@ class Manage:
 
     async def _connect(self, who: Actor, args: dict[str, Any]) -> str:
         app = await self.ops.connect(args["app"], who)
-        return f"{app['name']} is connected."
+        return f"Agents can use {app['name']} again."
 
     async def _disconnect(self, who: Actor, args: dict[str, Any]) -> str:
         app = await self.ops.disconnect(args["app"], who)
-        return f"{app['name']} is disconnected."
+        return f"{app['name']} is hidden from agents. Its server is left as it is."
 
     async def _power(self, who: Actor, args: dict[str, Any]) -> str:
         app = await self.ops.power(args["app"], args["on"], bool(args.get("confirm")), who)

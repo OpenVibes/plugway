@@ -28,7 +28,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 CONFIG = "~/.config/plugway/power.json"
 SOCKET_DIR = "~/.local/share/plugway/power"
 SERVICE = "plugway-power.service"

@@ -80,7 +80,7 @@ async def test_trash(site: Site, notes: FakeApp, fakes: Fakes) -> None:
 
 async def test_power_needs_something_to_switch(site: Site, notes: FakeApp) -> None:
     detail = (await site("PATCH", "/apps/notes", {"mode": "on_demand"}, 409))["detail"]
-    assert detail == "Plugway can't start or stop Notes. Link it to a power unit first, or use Disconnect."
+    assert detail == "Plugway can't start or stop Notes. Link it to a power unit first, or hide it from agents instead."
     await site("POST", "/apps/notes/power", {"on": False}, 409)
     await site("PATCH", "/apps/notes", {"mode": "sometimes"}, 422)
 

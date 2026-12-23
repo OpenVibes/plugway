@@ -1,11 +1,11 @@
 // The rocker switch: tips at once, shows it is waiting, and tips back with the reason when refused.
 import { h, toast } from "./ui.js";
 
-export function rocker({ label, on, waiting = false, big = false, disabled = false, toggle }) {
+export function rocker({ label, on, waiting = false, big = false, toggle }) {
   let confirmed = on;
   let want = on;
   let sending = false;
-  let latest = { on, waiting, disabled };
+  let latest = { on, waiting };
 
   const el = h("button", {
     type: "button", role: "switch", class: `rocker ${big ? "big" : ""}`, "aria-label": label, onclick: flip,
@@ -20,7 +20,6 @@ export function rocker({ label, on, waiting = false, big = false, disabled = fal
 
   function settle() {
     confirmed = want = latest.on;
-    el.disabled = latest.disabled;
     draw(latest.on, latest.waiting);
   }
 
@@ -33,8 +32,7 @@ export function rocker({ label, on, waiting = false, big = false, disabled = fal
       let sent;
       do {
         sent = want;
-        const answer = await toggle(sent);
-        if (answer === "cancelled") break;
+        await toggle(sent);
       } while (sent !== want);
     } catch (error) {
       latest.on = confirmed;
@@ -46,7 +44,7 @@ export function rocker({ label, on, waiting = false, big = false, disabled = fal
 
   // The state the server reports. While a request is out it is only remembered.
   el.set = (next) => {
-    latest = { waiting: false, disabled: false, ...next };
+    latest = { waiting: false, ...next };
     if (!sending) settle();
   };
   settle();

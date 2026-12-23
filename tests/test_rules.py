@@ -76,7 +76,7 @@ async def test_disconnect_hides_an_app(site: Site, notes: FakeApp) -> None:
     agent = await site.agent()
     await site("POST", "/apps/notes/disconnect")
     assert "notes" not in await agent.do("apps")
-    assert (await agent.call("notes.search_notes", query="x")).startswith("NOT DONE: Notes is disconnected.")
+    assert (await agent.call("notes.search_notes", query="x")).startswith("NOT DONE: Notes is hidden from agents.")
     await site("POST", "/apps/notes/connect")
     assert await agent.call("notes.search_notes", query="x") == "search_notes ran"
 

@@ -107,7 +107,7 @@ All paths below are under `/api/v1`. GET needs a session or a `full`/`read` key;
 - `mode`: `always`, `on_demand`, `off`, `disconnected`. `wake_rule`: `auto` (wakes by itself) or `ask` (asks a person).
 - `power.kind`: `stdio` (Plugway starts the process itself), `helper` (a unit of the power helper) or `none`. `can` is
   false when nothing can start or stop it; then `on_demand` and `off` answer 409 `"Plugway can't start or stop Texloft. Link
-  it to a power unit first, or use Disconnect."`.
+  it to a power unit first, or hide it from agents instead."`.
 - `held`: switched on by a person, so it doesn't fall asleep until switched off. `sleeps_at`: when it will fall asleep.
 - `outside_use`: other things than agents use this server (a phone, a scanner). Choosing `off` or `on_demand` for it needs
   `"confirm": true`, otherwise 409 with a sentence that quotes `outside_note`.

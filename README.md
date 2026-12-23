@@ -43,9 +43,10 @@ You run a few small apps, and each has its own MCP server. Each one is registere
 - **Undo.** Changes are listed in Activity with who made them. Unplugged apps wait 30 days in the trash, key included.
 - **Management over MCP.** With a `full` key an agent can plug in apps, switch them and set rules. A looser rule becomes a question for you.
 
-**Power**
+**Switches and power**
 
-- **Four modes per app.** Always on, on demand (off until an agent calls, off again after 15 quiet minutes), off, or disconnected. Or make it ask you before it wakes.
+- **A switch per app.** On, agents can use it. Off, it's hidden from them, and its server is left alone: a website or phone app that uses it keeps working.
+- **Its server can sleep too.** Always on, on demand (off until an agent calls, off again after 15 quiet minutes) or off. Or make it ask you before it wakes.
 - **Task sets.** Name the apps a kind of work needs and switch them on together. A set turns itself off after 120 quiet minutes.
 - **Health checks.** Every running app is checked each minute. A call to one that's down says so at once.
 - **Commands too.** Plug in `npx …` or `uvx …` servers; they run in a container of their own, apart from Plugway's data.
@@ -249,7 +250,9 @@ A call that asks waits 45 seconds for your answer before it says `NOT DONE`. The
 
 ## Power
 
-To switch your apps on and off, Plugway needs something on the server to do it: `plugway-power`, a small helper that runs as you and listens on a Unix socket in a folder the container can see.
+The switch on each app only decides whether agents can use it, and works without any setup. This part is for stopping the app's server as well, so it uses no memory while nobody needs it.
+
+To start and stop your apps, Plugway needs something on the server to do it: `plugway-power`, a small helper that runs as you and listens on a Unix socket in a folder the container can see.
 
 **Why not give Plugway the Docker socket?** Whoever holds it can do anything on the server as root, and Plugway is reachable over the network. The helper knows only the units you added to `~/.config/plugway/power.json`. Over its socket it takes `list`, `status`, `start` or `stop` and the id of a unit, never a command or an argument, and it refuses to stop Plugway.
 
@@ -293,7 +296,7 @@ Then open the app in Plugway, choose its **power unit** under Connection, and pi
 
 A Compose project is started with `docker compose up -d --no-build --no-recreate` and stopped with `docker compose stop`; a unit with `systemctl --user start` and `stop`. A call to a sleeping app starts it, waits up to 60 seconds for its MCP server to answer, then runs. On a real Linux server, a Compose project stopped after its quiet minute was awake again in 1.1 s; how long yours takes depends on the app.
 
-If other things than agents use an app (a phone, a script), mark it **used outside agents**. Plugway then warns before you set it to On demand or Off, and offers Disconnect instead.
+If other things than agents use an app (a phone, a script), mark it **used outside agents**. Plugway then warns before you set it to On demand or Off, and offers to hide it from agents instead.
 
 ## Apps that are commands
 
@@ -393,7 +396,7 @@ Notifications come from your own server, with no push service: a check every 15 
 - A public marketplace of apps, and teams: every account shares the same apps.
 - HTTPS of its own, and OAuth sign-in to remote MCP servers.
 - MCP prompts and resources, and the old SSE transport.
-- Switching apps on other computers.
+- Starting and stopping apps on other computers.
 - Separate containers for each command app.
 - An iPhone app.
 

@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from plugway import __version__
+
 from harness import API, EMAIL, PASSWORD, Clock, Site, running
 from fake_mcp import FakeApp, Fakes
 
@@ -22,7 +24,7 @@ async def test_first_account_is_the_owner_and_closes_sign_up(tmp_path: Path, fak
         assert "10 characters" in (await s("POST", "/auth/register", {"email": EMAIL, "password": "short"}, 400))["detail"]
         await s.sign_up()
         assert (await s("GET", "/auth/me"))["user"]["role"] == "owner"
-        assert await s("GET", "/auth/state") == {"needs_owner": False, "registration_open": False, "version": "0.1.0"}
+        assert await s("GET", "/auth/state") == {"needs_owner": False, "registration_open": False, "version": __version__}
         await s("POST", "/auth/register", {"email": "maya@example.com", "password": PASSWORD}, 403)
 
 

@@ -16,6 +16,7 @@ import com.openvibes.plugway.data.Approval
 import com.openvibes.plugway.data.Apps
 import com.openvibes.plugway.data.Session
 import com.openvibes.plugway.logic.Rocker
+import com.openvibes.plugway.logic.Words
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -309,34 +310,42 @@ class Model(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** The warning for an app that other things than agents use. Returns false when it should stay on. */
+    /** The warning before stopping a server that other things than agents use. Returns false when it should stay on. */
     private suspend fun outsideAllows(app: App, verb: String): Boolean {
         val answer = ask(
             "${app.name} is also used outside your agents",
             app.outsideNote.ifBlank { "Something other than an agent uses it, and would stop working." },
-            "Disconnect only hides it from agents and leaves it running.",
+            "Hiding it from agents leaves it running.",
             choices = listOf(
-                Triple("yes", verb, Look.Danger), Triple("disconnect", "Disconnect instead", Look.Primary), Triple("no", "Cancel", Look.Plain),
+                Triple("yes", verb, Look.Danger), Triple("hide", "Hide it from agents instead", Look.Primary), Triple("no", "Cancel", Look.Plain),
             ),
         )
-        if (answer == "disconnect") act { put(it.connect(app.slug, false).app) }
+        if (answer == "hide") act { put(it.connect(app.slug, false).app) }
         return answer == "yes"
     }
 
-    fun switchApp(app: App, shownOn: Boolean) {
+    /** The switch: whether agents may use the app. Its server isn't touched, unless its mode had stopped it. */
+    fun giveApp(app: App, shownOn: Boolean) {
         flip("app:${app.slug}", shownOn) { on ->
-            val confirm = !on && app.outsideUse
-            if (confirm && !outsideAllows(app, "Switch it off")) return@flip null
-            val changed = api.power(app.slug, on, confirm).app
+            var changed = if (on && app.state == "off") app else api.connect(app.slug, on).app
+            if (on && changed.state == "off") changed = api.power(app.slug, true, false).app
             put(changed)
-            changed.state == "on" || changed.state == "waking" || changed.state == "down"
+            Words.isGiven(changed)
+        }
+    }
+
+    fun wakeApp(app: App, on: Boolean) {
+        scope.launch {
+            val confirm = !on && app.outsideUse
+            if (confirm && !outsideAllows(app, "Let it sleep")) return@launch
+            act { put(it.power(app.slug, on, confirm).app) }
         }
     }
 
     fun setMode(app: App, mode: String) {
         scope.launch {
             val confirm = app.outsideUse && (mode == "off" || mode == "on_demand")
-            if (confirm && !outsideAllows(app, if (mode == "off") "Switch it off" else "Let it sleep")) return@launch
+            if (confirm && !outsideAllows(app, if (mode == "off") "Stop it" else "Let it sleep")) return@launch
             act {
                 put(it.changeApp(app.slug) {
                     put("mode", mode)

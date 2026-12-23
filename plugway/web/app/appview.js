@@ -5,7 +5,7 @@ import { appBySlug, follow, loadApps, on, putApp } from "./store.js";
 import { num, plural, stateSentence, tokensOf } from "./format.js";
 import { noteEditor, patchApp } from "./appedit.js";
 import { sock } from "./sock.js";
-import { appRocker, setMode } from "./power.js";
+import { appRocker, setMode, sleepNow, wakeNow } from "./power.js";
 import { markdown } from "./md.js";
 import { appTools } from "./apptools.js";
 import { connection } from "./appconn.js";
@@ -14,8 +14,7 @@ import { callList } from "./calls.js";
 const MODES = [
   ["always", "Always on", "Runs all the time and answers at once."],
   ["on_demand", "On demand", "Off until an agent needs it, off again when it's quiet."],
-  ["off", "Off", "Stays off. Agents are told so."],
-  ["disconnected", "Disconnected", "Agents don't see it. The app is left as it is."],
+  ["off", "Off", "Its server stays stopped. Agents are told so."],
 ];
 
 export function appView(slug, { onclose = null, onstep = null } = {}) {
@@ -25,7 +24,8 @@ export function appView(slug, { onclose = null, onstep = null } = {}) {
   const about = h("p", { class: "lead" });
   const sentence = h("p", { class: "state-line", role: "status" });
   const power = appRocker(app, { big: true });
-  const modes = segmented({ label: "When it runs", options: MODES, value: app.mode, cls: "modes", onchange: changeMode });
+  const modes = segmented({ label: "When its server runs", options: MODES, value: app.mode, cls: "modes", onchange: changeMode });
+  const fixed = h("p", { class: "dim" }, "Its server runs all the time. Plugway can only let it sleep when it's linked to a power unit, under Connection.");
   const demand = h("div", { class: "demand" });
   const rest = h("div", {}, loading());
   const live = [];
@@ -39,7 +39,7 @@ export function appView(slug, { onclose = null, onstep = null } = {}) {
         h("button", { type: "button", class: "plain", "aria-label": "Previous app", onclick: () => onstep(-1) }, icon("left")),
         h("button", { type: "button", class: "plain", "aria-label": "Next app", onclick: () => onstep(1) }, icon("right")),
         h("button", { type: "button", class: "plain", "aria-label": "Close", onclick: onclose }, icon("x")))),
-    h("div", { class: "part", "data-line": true }, sentence, modes, demand),
+    h("div", { class: "part", "data-line": true }, sentence, modes, fixed, demand),
     h("div", { "data-line": true }, rest));
 
   if (onstep) {
@@ -60,6 +60,9 @@ export function appView(slug, { onclose = null, onstep = null } = {}) {
     sentence.dataset.state = app.state;
     power.update(app);
     modes.set(app.mode);
+    const given = app.mode !== "disconnected";
+    modes.hidden = !given || !app.power.can;
+    fixed.hidden = !given || app.power.can;
     drawDemand();
   }
 
@@ -74,7 +77,8 @@ export function appView(slug, { onclose = null, onstep = null } = {}) {
   }
 
   function drawDemand() {
-    const key = app.mode === "on_demand" ? `${app.wake_rule}/${app.idle_minutes}` : "";
+    const awake = app.state !== "asleep";
+    const key = app.mode === "on_demand" ? `${app.wake_rule}/${app.idle_minutes}/${awake}` : "";
     demand.hidden = !key;
     if (!key || demand.dataset.key === key) return;
     demand.dataset.key = key;
@@ -89,7 +93,9 @@ export function appView(slug, { onclose = null, onstep = null } = {}) {
         h("span", { class: "unit" }, h("input", {
           type: "number", min: 1, max: 1440, value: app.idle_minutes, inputmode: "numeric",
           onchange: (e) => { if (e.target.reportValidity()) save({ idle_minutes: Number(e.target.value) }); },
-        }), "quiet minutes")));
+        }), "quiet minutes")),
+      h("div", { class: "line" }, h("span", {}, "Right now"),
+        button(awake ? "Let it sleep" : "Wake it", (e) => run(e.currentTarget, () => (awake ? sleepNow(app) : wakeNow(app))), "small")));
   }
 
   async function load() {
@@ -120,9 +126,6 @@ export function appView(slug, { onclose = null, onstep = null } = {}) {
       section("Last calls", calls.el),
       h("div", { class: "row part" },
         button("Refresh its tools", (e) => run(e.currentTarget, refresh)),
-        app.mode === "disconnected"
-          ? button("Connect", (e) => run(e.currentTarget, () => flipConnection("connect")))
-          : button("Disconnect", (e) => run(e.currentTarget, () => flipConnection("disconnect"))),
         button("Unplug…", unplug, "danger")));
   }
 
@@ -131,11 +134,6 @@ export function appView(slug, { onclose = null, onstep = null } = {}) {
     putApp(next);
     const news = [added.length && `New: ${added.join(", ")}.`, removed.length && `Gone: ${removed.join(", ")}.`].filter(Boolean);
     toast(news.join(" ") || `${plural(next.tools, "tool")}, the same as before.`);
-    await load();
-  }
-
-  async function flipConnection(what) {
-    putApp((await api.post(`/apps/${app.slug}/${what}`)).app);
     await load();
   }
 
