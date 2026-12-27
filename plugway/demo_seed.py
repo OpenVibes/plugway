@@ -74,7 +74,10 @@ async def seed(core: Core, host: Host, clock: Clock) -> list[tuple[str, dict[str
     for name, profile, agent in KEYS:
         token, row = core.auth.make_key(user["id"], name, "agent", ids[profile])
         core.db.update("keys", row["id"], {"last_agent": agent, "last_used_at": time.time() - 600 * row["id"]})
-        core.activity.add(mina, f"Made the key {name} (agent).")
+        core.activity.add(
+            mina, f"Made the key {name} (agent).",
+            kind="plugway.key.created", obj=f"key:{row['id']}", title=name,
+        )
         keys.append((token, core.auth.key(row["id"]), agent))
     for fields in SETS:
         core.sets.create(fields, mina)

@@ -161,7 +161,7 @@ wake:{"daytrail":"auto"|"ask"},pins:["paperloft.search_notes"],keys,policies,tok
 | PATCH | /profiles/{id} | same | `{profile}` |
 | DELETE | /profiles/{id} | – | `{ok:true}`; 409 for the default one or while keys use it |
 | GET | /profiles/{id}/preview | – | `{instructions, tools:[{name,description,tokens}], tokens:{…}}` (exactly what the agent receives) |
-| GET | /instructions | – | `{text, words, tokens, limit_words:400, updated_at}` |
+| GET | /instructions | – | `{text, words, tokens, limit_words:500, updated_at}` |
 | PUT | /instructions | `{text}` | same |
 | GET | /sets | – | `{sets:[Set]}` |
 | POST | /sets | `{name,apps:[slug],idle_minutes?}` | `{set}` |
@@ -186,6 +186,7 @@ created_at,expires_at,decided_at,decided_by:"web"|"phone"|"mail"|null,decision:"
 | GET | /calls/{id} | – | `{call}` with `args` in full (secrets hidden) |
 | GET | /usage | `?days=7|30` | `{days:[{date,calls,errors}],tools:[{ref,calls,errors,avg_ms}],never:[{ref,tokens}],failing:[{ref,errors,last_error}],apps:[{slug,calls,errors,avg_ms}],agents:[{name,calls}],saved_tokens,sessions}` |
 | GET | /activity | `?before=&limit=50` | `{items:[{id,at,who,via:"web"|"phone"|"mcp"|"cli"|"plugway",text,app:slug|null,undoable,undone}],next_before}` |
+| GET | /changes | `?from=&to=&kinds=&actor=&limit=50&cursor=` | `{changes:[{id,at,kind,object,title,actor,summary,can_undo,undone}],next_cursor}` (also MCP `plugway.changes`, `docs/CHANGES.md`; `from`/`to` on `/activity`, `/calls`, `/apps`, `/sets` and their management tools) |
 | POST | /activity/{id}/undo | – | `{item}`; 409 when the thing changed again since |
 | GET | /events | – | Server-Sent Events, see below |
 | GET | /feed | `?since=<cursor>` | `{cursor,pending,events:[{id,at,kind,title,text,approval:Approval|null,app:slug|null}]}` |
@@ -239,7 +240,7 @@ Streamable HTTP, stateless with JSON answers, `Authorization: Bearer pwk_…` (s
 ### Instructions (the welcome text)
 
 1. The person's own instructions. 2. Three lines on how to use the six tools. 3. One line per visible app, with its note.
-At most 400 words in all (`limit_words`): notes are shortened first, then the abouts; the person's own instructions are never
+At most 500 words in all (400 before 0.1.2) (`limit_words`): notes are shortened first, then the abouts; the person's own instructions are never
 cut (saving more than 300 words of them is refused with 400). Text that comes from apps is marked as data.
 
 ### Management tools (keys with scope `full`)

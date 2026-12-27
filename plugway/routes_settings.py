@@ -50,19 +50,21 @@ async def change(body: Change, c: C, who: Who) -> dict[str, Any]:
     links = new.pop("links", {})
     if links:
         who.need_person("change the links to other apps, because a linked app may answer approvals")
+    changed = [*new, *(name for name, link in links.items() if link)]
     try:
         with c.db.tx():
             c.prefs.set_limits(new)
             for name, link in links.items():
                 if link:
                     c.prefs.set_link(name, **link)
-    except Invalid:
+            if changed:
+                c.activity.add(
+                    who, f"Changed the settings ({', '.join(changed)}).",
+                    kind="plugway.settings.updated", obj="", title="Settings",
+                )
+    except BaseException:
         c.prefs.reload()
         raise
-    changed = [*new, *(name for name, link in links.items() if link)]
-    if changed:
-        c.activity.add(who, f"Changed the settings ({', '.join(changed)}).")
-        c.bus.publish("settings")
     if links:
         c.links.changed()
     return await _out(c)

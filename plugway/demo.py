@@ -68,7 +68,8 @@ async def _demo(port: int, data: Path, tick: bool) -> None:
     servers = Quiet(uvicorn.Config(host.app, host="127.0.0.1", port=host.port, log_level="error", timeout_graceful_shutdown=1))
     servers_task = await start(servers, tasks)
     helper = await host.helper(data / "power.sock")
-    settings = Settings(data=data, bind="127.0.0.1", port=port, public_url=f"http://127.0.0.1:{port}", tray="inline", power=str(data / "power.sock"))
+    settings = Settings(data=data, bind="127.0.0.1", port=port, public_url=f"http://127.0.0.1:{port}",
+                        tz=Settings.from_env().tz, tray="inline", power=str(data / "power.sock"))
     app = create_app(settings, clock=clock)
     core: Core = app.state.core
     keys = await seed(core, host, clock)

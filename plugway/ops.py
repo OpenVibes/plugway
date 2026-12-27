@@ -214,7 +214,10 @@ class Ops:
         if reading:
             self.apps.store_reading(app["id"], reading)
         await self.control.apply(app)
-        self.activity.add(who, f"Plugged in {app['name']}.", app["slug"], undo=("app", {"id": app["id"], "did": "add"}))
+        self.activity.add(
+            who, f"Plugged in {app['name']}.", app["slug"], undo=("app", {"id": app["id"], "did": "add"}),
+            kind="plugway.app.created", obj=f"app:{app['id']}", title=app["name"],
+        )
         return app
 
     # ---------------------------------------------------------------- changing
@@ -235,7 +238,7 @@ class Ops:
         return await self._save(app, fields, who, text, moved, reading)
 
     async def _save(self, app: dict[str, Any], fields: dict[str, Any], who: Actor, text: str = "", moved: bool = False,
-                    reading: dict[str, Any] | None = None) -> dict[str, Any]:
+                    reading: dict[str, Any] | None = None, kind: str = "plugway.app.updated") -> dict[str, Any]:
         if self.apps.find(app["id"]) is not app:
             raise NotFound("The app was removed meanwhile.")
         if not fields:
@@ -251,7 +254,10 @@ class Ops:
         if not text:
             what = list(dict.fromkeys(s for k in fields if (s := SAID.get(k, k))))
             text = f"{app['name']} is now {MODE_SAID[fields['mode']]}." if "mode" in fields else f"Changed {app['name']} ({', '.join(what)})."
-        self.activity.add(who, text, app["slug"], undo=("app", {"id": app["id"], "did": "change", "before": before, "after": fields}))
+        self.activity.add(
+            who, text, app["slug"], undo=("app", {"id": app["id"], "did": "change", "before": before, "after": fields}),
+            kind=kind, obj=f"app:{app['id']}", title=app["name"],
+        )
         return app
 
     async def connect(self, ref: int | str, who: Actor) -> dict[str, Any]:
@@ -287,8 +293,9 @@ class Ops:
             fields = {"mode": "off", "mode_before": "always", "held": 0} if app["mode"] == "always" else {"held": 0}
         fields = {k: v for k, v in fields.items() if app[k] != v}
         text = f"Switched {app['name']} {'on' if on else 'off'}."
+        pkind = "plugway.app.started" if on else "plugway.app.stopped"
         if fields:
-            await self._save(app, fields, who, text)
+            await self._save(app, fields, who, text, kind=pkind)
         if on and self.control.state(app) != "on":
             if not fields:
                 self.control.wake_soon(app)
@@ -296,7 +303,7 @@ class Ops:
         elif not on and self.control.state(app) in ("on", "waking", "down"):
             await self.control.sleep(app)
             if not fields:
-                self.activity.add(who, text, app["slug"])
+                self.activity.add(who, text, app["slug"], kind=pkind, obj=f"app:{app['id']}", title=app["name"])
         return app
 
     async def refresh(self, ref: int | str, who: Actor) -> tuple[dict[str, Any], list[str], list[str]]:
@@ -313,7 +320,10 @@ class Ops:
     async def remove(self, ref: int | str, who: Actor) -> None:
         app = self.apps.get(ref)
         await self._to_trash(app)
-        self.activity.add(who, f"Unplugged {app['name']}.", app["slug"], undo=("app", {"id": app["id"], "did": "remove"}))
+        self.activity.add(
+            who, f"Unplugged {app['name']}.", app["slug"], undo=("app", {"id": app["id"], "did": "remove"}),
+            kind="plugway.app.deleted", obj=f"app:{app['id']}", title=app["name"],
+        )
 
     async def _to_trash(self, app: dict[str, Any]) -> None:
         self.apps.save(app["id"], quiet=True, removed_at=self.clock())
@@ -331,7 +341,10 @@ class Ops:
     async def restore(self, app_id: int, who: Actor) -> dict[str, Any]:
         app = self.trashed(app_id)
         await self._from_trash(app, who)
-        self.activity.add(who, f"Plugged {app['name']} back in.", app["slug"], undo=("app", {"id": app_id, "did": "add"}))
+        self.activity.add(
+            who, f"Plugged {app['name']} back in.", app["slug"], undo=("app", {"id": app_id, "did": "add"}),
+            kind="plugway.app.restored", obj=f"app:{app_id}", title=app["name"],
+        )
         return app
 
     async def _from_trash(self, app: dict[str, Any], who: Actor) -> None:
@@ -346,8 +359,12 @@ class Ops:
 
     def purge(self, app_id: int, who: Actor) -> None:
         app = self.trashed(app_id)
-        self.apps.forget(app_id)
-        self.activity.add(who, f"Deleted {app['name']} for good.")
+        with self.apps.db.tx():
+            self.apps.forget(app_id)
+            self.activity.add(
+                who, f"Deleted {app['name']} for good.",
+                kind="plugway.app.purged", obj=f"app:{app_id}", title=app["name"],
+            )
 
     def empty_old(self) -> None:
         for app in self.apps.trash():

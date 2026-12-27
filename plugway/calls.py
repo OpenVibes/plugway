@@ -5,8 +5,9 @@ from __future__ import annotations
 import time
 from typing import Any, Callable
 
+from . import timewords
 from .bus import Bus
-from .db import DB, NotFound, iso, jdump, jload, like
+from .db import DB, Invalid, NotFound, iso, jdump, jload, like
 from .secret import Redactor
 
 ARGS_KEPT = 20_000
@@ -20,8 +21,8 @@ def one_line(args: dict[str, Any], limit: int = 160) -> str:
 
 
 class Calls:
-    def __init__(self, db: DB, bus: Bus, redactor: Redactor, clock: Callable[[], float] = time.time) -> None:
-        self.db, self.bus, self.redactor, self.clock = db, bus, redactor, clock
+    def __init__(self, db: DB, bus: Bus, redactor: Redactor, clock: Callable[[], float] = time.time, tz: str = "UTC") -> None:
+        self.db, self.bus, self.redactor, self.clock, self.tz = db, bus, redactor, clock, tz
 
     def add(self, *, at: float, agent: str, key: dict[str, Any] | None, app: dict[str, Any], tool: str, args: dict[str, Any], ms: int,
             chars: int = 0, status: str = "ok", message: str | None = None, note: str | None = None) -> int:
@@ -52,8 +53,19 @@ class Calls:
                 "chars": r["chars"], "status": r["status"], "message": r["message"], "note": r["note"]}
 
     def list(self, *, app: str = "", tool: str = "", key: int | None = None, status: str = "", q: str = "", before: int | None = None,
-             limit: int = 50) -> dict[str, Any]:
+             limit: int = 50, from_s: str | None = None, to_s: str | None = None) -> dict[str, Any]:
         where, args = ["cleared=0", "id<?"], [before or 1 << 62]
+        if from_s is not None or to_s is not None:
+            try:
+                lo, hi = timewords.span(from_s, to_s, timewords.zone(self.tz), self.clock())
+            except timewords.BadTime as e:
+                raise Invalid(str(e)) from None
+            if lo is not None:
+                where.append("at>=?")
+                args.append(lo)
+            if hi is not None:
+                where.append("at<?")
+                args.append(hi)
         slug, dot, name = tool.partition(".")
         for sql, value in (("app=?", app or (slug if dot else "")), ("tool=?", name if dot else tool), ("key_id=?", key), ("status=?", status)):
             if value:

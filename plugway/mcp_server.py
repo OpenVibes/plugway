@@ -206,7 +206,8 @@ class McpServer:
         raise RpcError(-32601, f"Plugway doesn't know {method[:60]}.")
 
     def _initialize(self, who: Caller, params: Message) -> Message:
-        view = self.agents.gateway.scope(who).view
+        scope = self.agents.gateway.scope(who)
+        view = scope.view
         if not who.agent.startswith("plugway-cli"):         # the command line loads no tools into a model, so it saves none
             cost = self.agents.costs(view)
             self.db.insert("starts", {"at": self.clock(), "key_id": who.key["id"], "agent": who.agent, "through": cost["total"], "direct": cost["direct"]})
@@ -215,7 +216,7 @@ class McpServer:
         asked = params.get("protocolVersion")
         return {"protocolVersion": asked if asked in SUPPORTED_PROTOCOL_VERSIONS else LATEST_PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}}, "serverInfo": {"name": "plugway", "version": __version__},
-                "instructions": self.agents.welcome.text(view)}
+                "instructions": self.agents.welcome.text(view, full=scope.full)}
 
 
 async def _hung_up(r: Request) -> None:

@@ -8,9 +8,11 @@ import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator, Sequence
+from typing import Any, Callable, Iterator, Sequence
 
 from .schema import MIGRATIONS
+
+ACTIVITY_COLUMNS = (("kind", "TEXT"), ("object", "TEXT"), ("title", "TEXT"), ("actor_type", "TEXT"))
 
 
 class PlugwayError(Exception):
@@ -86,8 +88,20 @@ class DB:
         try:
             c.execute("PRAGMA journal_mode=WAL")
             self._migrate(c, migrations)
+            self._ensure_added(c)
         finally:
             c.close()
+
+    @staticmethod
+    def _ensure_added(c: sqlite3.Connection) -> None:
+        """Additive nullable columns and indexes that keep `user_version` unchanged so older Plugway can still open the DB."""
+        cols = {r[1] for r in c.execute("PRAGMA table_info(activity)")}
+        if not cols:
+            return
+        for name, kind in ACTIVITY_COLUMNS:
+            if name not in cols:
+                c.execute(f"ALTER TABLE activity ADD COLUMN {name} {kind}")
+        c.execute("CREATE INDEX IF NOT EXISTS activity_at ON activity(at, id)")
 
     def _migrate(self, c: sqlite3.Connection, migrations: Sequence[str]) -> None:
         have = c.execute("PRAGMA user_version").fetchone()[0]
@@ -152,10 +166,24 @@ class DB:
         if c.in_transaction:
             yield
             return
+        after: list[Callable[[], Any]] = []
+        self._local.after = after
         c.execute("BEGIN IMMEDIATE")
         try:
             yield
             c.execute("COMMIT")
         except BaseException:
+            self._local.after = None
             c.execute("ROLLBACK")
             raise
+        self._local.after = None
+        for fn in after:
+            fn()
+
+    def after(self, fn: Callable[[], Any]) -> None:
+        """Run `fn` right after the current transaction commits, or immediately if none is open."""
+        pending = getattr(self._local, "after", None)
+        if pending is not None:
+            pending.append(fn)
+        else:
+            fn()

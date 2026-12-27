@@ -174,12 +174,17 @@ class Apps:
 
     def forget(self, app_id: int) -> None:
         """Gone for good, key included."""
-        self.db.x("DELETE FROM policies WHERE app_id=?", (app_id,))
-        self.db.x("DELETE FROM apps WHERE id=?", (app_id,))
-        self.rows.pop(app_id, None)
-        self._tools.pop(app_id, None)
-        self.redactor.forget(app_id)
-        self.changed()
+        with self.db.tx():
+            self.db.x("DELETE FROM policies WHERE app_id=?", (app_id,))
+            self.db.x("DELETE FROM apps WHERE id=?", (app_id,))
+
+            def finish() -> None:
+                self.rows.pop(app_id, None)
+                self._tools.pop(app_id, None)
+                self.redactor.forget(app_id)
+                self.changed()
+
+            self.db.after(finish)
 
     def store_reading(self, app_id: int, reading: dict[str, Any]) -> tuple[list[str], list[str]]:
         """Keeps what an app just said about itself. Returns the names of tools that are new and that are gone."""

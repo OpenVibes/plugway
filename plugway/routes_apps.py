@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from pydantic import Field
 
 from .api import Body, C, app_for
@@ -52,8 +52,11 @@ class Power(Body):
 
 
 @router.get("/apps")
-async def apps(c: C, who: Who) -> dict[str, Any]:
+async def apps(c: C, who: Who, from_: str | None = Query(None, alias="from"), to: str | None = None) -> dict[str, Any]:
     rows, counts = c.apps.all(), c.calls.day_counts()
+    if from_ is not None or to is not None:
+        lo, hi = c.changes.bounds(from_, to)
+        rows = [a for a in rows if (lo is None or a["created_at"] >= lo) and (hi is None or a["created_at"] < hi)]
     out = [app_for(c, a, who, counts) for a in rows]
     states = [a["state"] for a in out]
     through = c.agents.costs(c.profiles.view())["total"]

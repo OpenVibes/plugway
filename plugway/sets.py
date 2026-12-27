@@ -11,7 +11,7 @@ from .actor import Actor
 from .apps import Apps
 from .bus import Bus
 from .db import DB, Conflict, Invalid, NotFound, iso, jdump, jload
-from .manage import APP, BOOL, INT, STR, Manage, schema
+from .manage import APP, BOOL, FROM, INT, STR, TO, Manage, schema
 from .ops import Ops
 from .power import Power
 from .profiles import Profiles
@@ -25,7 +25,7 @@ class Sets:
     def __init__(self, db: DB, bus: Bus, apps: Apps, control: Power, ops: Ops, profiles: Profiles, activity: Activity, manage: Manage,
                  clock: Callable[[], float] = time.time) -> None:
         self.db, self.bus, self.apps, self.control, self.ops = db, bus, apps, control, ops
-        self.profiles, self.activity, self.clock = profiles, activity, clock
+        self.profiles, self.activity, self.manage, self.clock = profiles, activity, manage, clock
         self.rows: dict[int, dict[str, Any]] = {}
         self._load()
         control.kept = self.keeps
@@ -68,8 +68,11 @@ class Sets:
         return {"id": row["id"], "name": row["name"], "apps": self.slugs(row["id"]), "on": bool(row["on_since"]), "on_since": iso(row["on_since"]),
                 "idle_minutes": row["idle_minutes"], "last_call_at": iso(last or None), "ends_at": iso(self.ends_at(row))}
 
-    def list(self) -> list[dict[str, Any]]:
-        return [self.out(r) for r in sorted(self.rows.values(), key=lambda r: r["name"].lower())]
+    def list(self, lo: float | None = None, hi: float | None = None) -> list[dict[str, Any]]:
+        rows = self.rows.values()
+        if lo is not None or hi is not None:
+            rows = [r for r in rows if (lo is None or r["created_at"] >= lo) and (hi is None or r["created_at"] < hi)]
+        return [self.out(r) for r in sorted(rows, key=lambda r: r["name"].lower())]
 
     # ---------------------------------------------------------------- changing
 
@@ -111,8 +114,14 @@ class Sets:
         if len(self.rows) >= MOST:
             raise Invalid(f"There are {MOST} sets already. Delete one first.")
         fields = {"apps": [], "idle_minutes": 120, **self._clean(new, None)}
-        row = self._insert({**fields, "created_at": self.clock()})
-        self._log(who, f"Made the set {row['name']}.", row["id"], None, {k: row[k] for k in FIELDS})
+        try:
+            with self.db.tx():
+                row = self._insert({**fields, "created_at": self.clock()})
+                self._log(who, f"Made the set {row['name']}.", row["id"], None, {k: row[k] for k in FIELDS},
+                          kind="plugway.set.created", title=row["name"])
+        except BaseException:
+            self._load()
+            raise
         return row
 
     def _insert(self, fields: dict[str, Any]) -> dict[str, Any]:
@@ -130,9 +139,15 @@ class Sets:
             if row["on_since"]:
                 self._may_wake([i for i in fields["apps"] if i not in row["apps"]], who)
         before = {k: row[k] for k in fields}
-        self._store(row, fields)
         said = {"apps": "apps", "idle_minutes": "quiet minutes"}
-        self._log(who, f"Changed the set {before.get('name', row['name'])} ({', '.join(said.get(k, k) for k in fields)}).", set_id, before, fields)
+        try:
+            with self.db.tx():
+                self._store(row, fields)
+                self._log(who, f"Changed the set {before.get('name', row['name'])} ({', '.join(said.get(k, k) for k in fields)}).",
+                          set_id, before, fields, kind="plugway.set.updated", title=row["name"])
+        except BaseException:
+            self._load()
+            raise
         return row
 
     def _store(self, row: dict[str, Any], fields: dict[str, Any]) -> None:
@@ -141,15 +156,19 @@ class Sets:
         self.db.update("sets", row["id"], {k: jdump(v) if k == "apps" else v for k, v in fields.items()})
         row.update(fields)
         now = self._kept_by(row)
-        for app in filter(None, map(self.apps.find, was | now)):
-            if app["id"] in now - was and self.control.can(app) and app["mode"] != "disconnected" and self.control.state(app) != "on":
-                self.control.wake_soon(app)
-            elif app["id"] in was - now:
-                self.control.let_go(app)
-            self.apps.publish(app)          # when it falls asleep has changed
-        if "apps" in fields:
-            self.apps.version += 1          # a profile may show agents this set's apps
-            self.bus.publish("profiles")
+
+        def finish() -> None:
+            for app in filter(None, map(self.apps.find, was | now)):
+                if app["id"] in now - was and self.control.can(app) and app["mode"] != "disconnected" and self.control.state(app) != "on":
+                    self.control.wake_soon(app)
+                elif app["id"] in was - now:
+                    self.control.let_go(app)
+                self.apps.publish(app)          # when it falls asleep has changed
+            if "apps" in fields:
+                self.apps.version += 1          # a profile may show agents this set's apps
+                self.bus.publish("profiles")
+
+        self.db.after(finish)
 
     @staticmethod
     def _kept_by(row: dict[str, Any]) -> set[int]:
@@ -161,34 +180,58 @@ class Sets:
             return row
         if on:
             self._may_wake(row["apps"], who)
-        self._store(row, {"on_since": self.clock() if on else None})
-        self.activity.add(who, f"Switched the set {row['name']} {'on' if on else 'off'}.")
-        self.bus.publish("sets")
+        try:
+            with self.db.tx():
+                self._store(row, {"on_since": self.clock() if on else None})
+                self.activity.add(
+                    who, f"Switched the set {row['name']} {'on' if on else 'off'}.",
+                    kind="plugway.set.switched", obj=f"set:{set_id}", title=row["name"],
+                )
+                self.db.after(lambda: self.bus.publish("sets"))
+        except BaseException:
+            self._load()
+            raise
         return row
 
     def delete(self, set_id: int, who: Actor) -> None:
         row = self.get(set_id)
         if users := self._users(set_id):
             raise Conflict(f"The profile {users[0]} shows this set's apps. Choose other apps for it first.")
-        self._store(row, {"on_since": None})
-        self.db.x("DELETE FROM sets WHERE id=?", (set_id,))
-        del self.rows[set_id]
-        self._log(who, f"Deleted the set {row['name']}.", set_id, {k: row[k] for k in FIELDS}, None)
+        try:
+            with self.db.tx():
+                self._store(row, {"on_since": None})
+                self.db.x("DELETE FROM sets WHERE id=?", (set_id,))
+                del self.rows[set_id]
+                self._log(who, f"Deleted the set {row['name']}.", set_id, {k: row[k] for k in FIELDS}, None,
+                          kind="plugway.set.deleted", title=row["name"])
+        except BaseException:
+            self._load()
+            raise
 
     def tick(self) -> None:
         """A set nobody has used for its quiet minutes switches itself off, but never during a call."""
         for row in list(self.rows.values()):
             ends = self.ends_at(row)
             if ends is not None and ends <= self.clock() and not any(self.control.calls.get(i) for i in row["apps"]):
-                self._store(row, {"on_since": None})
-                self.activity.add(PLUGWAY, f"The set {row['name']} switched itself off after {row['idle_minutes']} quiet minutes.")
-                self.bus.publish("sets")
+                try:
+                    with self.db.tx():
+                        self._store(row, {"on_since": None})
+                        self.activity.add(
+                            PLUGWAY, f"The set {row['name']} switched itself off after {row['idle_minutes']} quiet minutes.",
+                            kind="plugway.set.switched", obj=f"set:{row['id']}", title=row["name"],
+                        )
+                        self.db.after(lambda: self.bus.publish("sets"))
+                except BaseException:
+                    self._load()
+                    raise
 
     # ---------------------------------------------------------------- undo
 
-    def _log(self, who: Actor, text: str, set_id: int, before: dict[str, Any] | None, after: dict[str, Any] | None) -> None:
-        self.activity.add(who, text, undo=("set", {"id": set_id, "before": before, "after": after}))
-        self.bus.publish("sets")
+    def _log(self, who: Actor, text: str, set_id: int, before: dict[str, Any] | None, after: dict[str, Any] | None,
+             *, kind: str, title: str) -> None:
+        self.activity.add(who, text, undo=("set", {"id": set_id, "before": before, "after": after}),
+                          kind=kind, obj=f"set:{set_id}", title=title)
+        self.db.after(lambda: self.bus.publish("sets"))
 
     def _undo(self, plan: dict[str, Any], who: Actor) -> None:
         before, after = plan["before"], plan["after"]
@@ -219,7 +262,8 @@ class Sets:
     # ---------------------------------------------------------------- for agents with a full key
 
     def _add_tools(self, manage: Manage) -> None:
-        manage.add("list_sets", "List the task sets: apps that are switched on together for one kind of work.", "read", schema(), self._tool_list)
+        manage.add("list_sets", "List the task sets: apps that are switched on together for one kind of work. Optional from/to filter by when added.",
+                   "read", schema(**{"from": FROM, "to": TO}), self._tool_list)
         manage.add("save_set", "Make a task set, or change the one with this name.", "write",
                    schema("name", name=STR, apps={"type": "array", "items": APP, "description": "All apps of the set, by short name"},
                           idle_minutes={**INT, "description": "Minutes without a call until it switches itself off (120)"},
@@ -231,8 +275,13 @@ class Sets:
         return f"{row['name']}: {'on' if row['on_since'] else 'off'}, apps: {', '.join(self.slugs(row['id']) or []) or 'none'}"
 
     def _tool_list(self, who: Actor, args: dict[str, Any]) -> str:
+        lo, hi = self.manage.changes.bounds(args.get("from"), args.get("to"))
+        rows = list(self.rows.values())
+        if lo is not None or hi is not None:
+            rows = [r for r in rows if (lo is None or r["created_at"] >= lo) and (hi is None or r["created_at"] < hi)]
+        empty = "No sets match that time range." if (lo is not None or hi is not None) else "There are no sets yet."
         return "\n".join(f"- {self._said(r)}, {r['idle_minutes']} quiet minutes"
-                         for r in sorted(self.rows.values(), key=lambda r: r["name"].lower())) or "There are no sets yet."
+                         for r in sorted(rows, key=lambda r: r["name"].lower())) or empty
 
     def _tool_save(self, who: Actor, args: dict[str, Any]) -> str:
         new = {k: args[k] for k in ("apps", "idle_minutes") if k in args}

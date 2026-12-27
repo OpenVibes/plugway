@@ -109,22 +109,33 @@ async def keys(c: C, who: Person) -> dict[str, Any]:
 
 @router.post("/keys")
 async def make_key(body: NewKey, c: C, who: Person) -> dict[str, Any]:
-    raw, key = c.auth.make_key(who.user_id or 0, body.name, body.scope, body.profile_id)
-    c.activity.add(who, f"Made the key {key['name']} ({key['scope']}).")
-    c.bus.publish("profiles")
+    with c.db.tx():
+        raw, key = c.auth.make_key(who.user_id or 0, body.name, body.scope, body.profile_id)
+        c.activity.add(
+            who, f"Made the key {key['name']} ({key['scope']}).",
+            kind="plugway.key.created", obj=f"key:{key['id']}", title=key["name"],
+        )
+        c.db.after(lambda: c.bus.publish("profiles"))
     return {"key": key_out(c, key, {}), "token": raw}
 
 
 @router.patch("/keys/{key_id}")
 async def change_key(key_id: int, body: ChangeKey, c: C, who: Person) -> dict[str, Any]:
     old = c.auth.key(key_id)
-    key = c.auth.change_key(key_id, body.name, body.profile_id)
-    if key["profile_id"] != old["profile_id"]:
-        c.approvals.expire("key_id=?", key_id)          # they were asked under the old profile's rules
-        c.activity.add(who, f"The key {key['name']} now uses the profile {c.profiles.row(key['profile_id'])['name']}.")
-    elif key["name"] != old["name"]:
-        c.activity.add(who, f"Renamed the key {old['name']} to {key['name']}.")
-    c.bus.publish("profiles")
+    with c.db.tx():
+        key = c.auth.change_key(key_id, body.name, body.profile_id)
+        if key["profile_id"] != old["profile_id"]:
+            c.approvals.expire("key_id=?", key_id)          # they were asked under the old profile's rules
+            c.activity.add(
+                who, f"The key {key['name']} now uses the profile {c.profiles.row(key['profile_id'])['name']}.",
+                kind="plugway.key.updated", obj=f"key:{key['id']}", title=key["name"],
+            )
+        elif key["name"] != old["name"]:
+            c.activity.add(
+                who, f"Renamed the key {old['name']} to {key['name']}.",
+                kind="plugway.key.updated", obj=f"key:{key['id']}", title=key["name"],
+            )
+        c.db.after(lambda: c.bus.publish("profiles"))
     return {"key": key_out(c, key, c.calls.key_counts())}
 
 

@@ -139,9 +139,13 @@ class Profiles:
 
     def create(self, new: dict[str, Any], who: Actor) -> dict[str, Any]:
         fields = self._clean({"name": "", **new}, None)
-        pid = self.db.insert("profiles", {**fields, "created_at": self.clock()})
-        self.activity.add(who, f"Made the profile {fields['name']}.", undo=("profile", {"id": pid, "before": None, "after": self._part(pid, FIELDS)}))
-        self.bus.publish("profiles")
+        with self.db.tx():
+            pid = self.db.insert("profiles", {**fields, "created_at": self.clock()})
+            self.activity.add(
+                who, f"Made the profile {fields['name']}.", undo=("profile", {"id": pid, "before": None, "after": self._part(pid, FIELDS)}),
+                kind="plugway.profile.created", obj=f"profile:{pid}", title=fields["name"],
+            )
+            self.db.after(lambda: self.bus.publish("profiles"))
         return self.row(pid)
 
     def _part(self, pid: int, fields: tuple[str, ...]) -> dict[str, Any]:
@@ -155,11 +159,15 @@ class Profiles:
             return old
         if self._loosens(old, {**old, **fields}):
             who.need_person("let a profile do more than before", askable=True)
-        self.db.update("profiles", pid, fields)
-        what = ", ".join({"set_id": "task set", "read_only": "read only", "wake": "wake rules"}.get(k, k) for k in fields)
-        self.activity.add(who, text or f"Changed the profile {old['name']} ({what}).",
-                          undo=("profile", {"id": pid, "before": {k: old[k] for k in fields}, "after": fields}))
-        self.bus.publish("profiles")
+        with self.db.tx():
+            self.db.update("profiles", pid, fields)
+            what = ", ".join({"set_id": "task set", "read_only": "read only", "wake": "wake rules"}.get(k, k) for k in fields)
+            self.activity.add(
+                who, text or f"Changed the profile {old['name']} ({what}).",
+                undo=("profile", {"id": pid, "before": {k: old[k] for k in fields}, "after": fields}),
+                kind="plugway.profile.updated", obj=f"profile:{pid}", title=fields.get("name", old["name"]),
+            )
+            self.db.after(lambda: self.bus.publish("profiles"))
         return self.row(pid)
 
     def delete(self, pid: int, who: Actor) -> None:
@@ -169,11 +177,15 @@ class Profiles:
         if self.db.val("SELECT COUNT(*) FROM keys WHERE profile_id=?", (pid,), 0):
             raise Conflict("Keys still use this profile. Give them another one first.")
         rules = self.db.q("SELECT app_id, tool, policy FROM policies WHERE profile_id=?", (pid,))
-        self.db.x("DELETE FROM profiles WHERE id=?", (pid,))
-        self.policies.reload()
-        self.activity.add(who, f"Deleted the profile {row['name']}.",
-                          undo=("profile", {"id": pid, "before": {k: row[k] for k in FIELDS} | {"rules": rules}, "after": None}))
-        self.bus.publish("profiles")
+        with self.db.tx():
+            self.db.x("DELETE FROM profiles WHERE id=?", (pid,))
+            self.activity.add(
+                who, f"Deleted the profile {row['name']}.",
+                undo=("profile", {"id": pid, "before": {k: row[k] for k in FIELDS} | {"rules": rules}, "after": None}),
+                kind="plugway.profile.deleted", obj=f"profile:{pid}", title=row["name"],
+            )
+            self.db.after(self.policies.reload)
+            self.db.after(lambda: self.bus.publish("profiles"))
 
     def _undo(self, plan: dict[str, Any], who: Actor) -> None:
         pid, before, after = plan["id"], plan["before"], plan["after"]
@@ -220,20 +232,28 @@ class Profiles:
             return 0
         if any(self.policies.loosens(row, t, p) for t, p in todo):
             who.need_person("loosen a rule", askable=True)
-        self._write(pid, todo)
         if not text:
             t, p = todo[0]
             text = f"{t.ref} in {row['name']}: {p or 'back to its default'}." if len(todo) == 1 else f"Changed {len(todo)} tool rules in {row['name']}."
         pack = lambda rules: [[t.app_id, t.name, p] for t, p in rules]      # noqa: E731
-        self.activity.add(who, text, todo[0][0].app if len({t.app for t, _ in todo}) == 1 else None,
-                          undo=("policies", {"id": pid, "before": pack(before), "after": pack(todo)}))
+        try:
+            with self.db.tx():
+                self._write(pid, todo)
+                self.activity.add(
+                    who, text, todo[0][0].app if len({t.app for t, _ in todo}) == 1 else None,
+                    undo=("policies", {"id": pid, "before": pack(before), "after": pack(todo)}),
+                    kind="plugway.policy.updated", obj=f"profile:{pid}", title=row["name"],
+                )
+        except BaseException:
+            self.policies.reload()
+            raise
         return len(todo)
 
     def _write(self, pid: int, rules: list[tuple[Tool, str | None]]) -> None:
         with self.db.tx():
             for t, p in rules:
                 self.policies.set(pid, t, p)
-        self.bus.publish("profiles")
+            self.db.after(lambda: self.bus.publish("profiles"))
 
     def _undo_policies(self, plan: dict[str, Any], who: Actor) -> None:
         row = self.db.one("SELECT * FROM profiles WHERE id=?", (plan["id"],))

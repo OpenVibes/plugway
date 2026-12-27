@@ -21,9 +21,11 @@ async def test_a_key_is_never_seen_again(site: Site, notes: FakeApp, caplog: pyt
     notes.answers["read_note"] = lambda a: {"content": [{"type": "text", "text": f"bad key {KEY}"}], "isError": True}
     notes.answers["write_note"] = lambda a: {"code": -1, "message": f"no {KEY}"}
     said = [await full.call("notes.search_notes", query=KEY), await full.call("notes.read_note", id=KEY), await full.call("notes.write_note", id="1"),
-            await full.call("plugway.recent_calls"), await full.call("plugway.list_apps"), await full.call("notes.search_notes", qery=KEY),
+            await full.call("plugway.recent_calls"), await full.call("plugway.list_apps"), await full.call("plugway.changes"),
+            await full.call("plugway.recent_activity"), await full.call("notes.search_notes", qery=KEY),
             await full.call("plugway.update_app", app="notes", key="another-key-987654321")]
-    paths = ("/apps", "/apps/notes?schema=1", "/calls", "/usage", "/activity", "/feed", "/settings", "/tools", "/approvals?status=all", "/trash", "/profiles")
+    paths = ("/apps", "/apps/notes?schema=1", "/calls", "/usage", "/activity", "/changes", "/feed", "/settings", "/tools", "/approvals?status=all",
+             "/trash", "/profiles")
     for path in paths:
         for token in (site.token, full.token):
             said.append(json.dumps(await site("GET", path, token=token)))
@@ -73,3 +75,46 @@ async def test_a_redirect_does_not_carry_the_key_away(site: Site, notes: FakeApp
     site.fakes.apps["away"] = redirect                                                                                    # type: ignore[assignment]
     detail = (await site("POST", "/apps/test", {"name": "x", "url": "http://fake/away/mcp", "key": KEY}, 502))["detail"]
     assert "redirects somewhere else" in detail
+
+
+async def test_changes_never_leaks_secrets_headers_urls_or_calls(site: Site, notes: FakeApp) -> None:
+    """Keys, tokens, headers, password URLs, and call arguments or answers never appear in `changes`."""
+    full = await site.agent("full", name="Bearer topsecret_tok_99")
+    read_k = await site.agent("read", name="X-Api-Key: hdr_secret_42")
+    agent = await site.agent("agent", name="http://alice:urlpass99@internal/mcp")
+
+    # Configure header-auth app, link key, instructions, and run agent calls with secret args & answers.
+    hdr_app = site.fakes.add("vaulted")
+    hdr_secret = "vaulted-key-secret-999"
+    await site("POST", "/apps", {"name": "Vaulted", "url": hdr_app.url, "auth": "header", "header_name": "X-Custom-Secret", "key": hdr_secret})
+    await site("PATCH", "/settings", {"links": {"pingmail": {"url": "http://127.0.0.1:9", "key": "smk_link_secret_0123456789abcdef", "on": True}}})
+    await site("PUT", "/instructions", {"text": "NEVER_IN_CHANGES_INSTRUCTIONS"})
+
+    notes.answers["search_notes"] = lambda a: "SECRET_CALL_ANSWER_PAYLOAD"
+    before_count = len((await site("GET", "/changes?limit=200"))["changes"])
+    assert await agent.call("notes.search_notes", query="SECRET_CALL_ARG_PAYLOAD") == "SECRET_CALL_ANSWER_PAYLOAD"
+    await agent.call("notes.write_note", id="1", password="SECRET_PASSWORD_ARG")
+    # Calls of agents are not changes.
+    assert len((await site("GET", "/changes?limit=200"))["changes"]) == before_count
+
+    # Also test a legacy/injected row containing secret shapes, headers, or URL passwords.
+    site.core.db.insert("activity", {
+        "at": site.clock(), "who": "Authorization: Bearer raw_hdr_secret_88", "via": "web",
+        "text": "Tried http://bob:pw_in_url_77@host/mcp with Cookie: sess_cookie_55 and X-Api-Key: k_secret_66 and " + full.token,
+        "kind": "plugway.app.updated", "object": "app:1", "title": "ghp_" + "z" * 36, "actor_type": "me",
+    })
+
+    rest_text = json.dumps(await site("GET", "/changes?limit=200", token=read_k.token))
+    mcp_text = await full.call("plugway.changes", limit=200)
+    combined = rest_text + "\n" + mcp_text
+
+    forbidden = [
+        KEY, hdr_secret, "X-Custom-Secret", "smk_link_secret_0123456789abcdef",
+        full.token, read_k.token, agent.token, site.token,
+        "topsecret_tok_99", "hdr_secret_42", "urlpass99", "pw_in_url_77",
+        "raw_hdr_secret_88", "sess_cookie_55", "k_secret_66", "ghp_" + "z" * 36,
+        "SECRET_CALL_ARG_PAYLOAD", "SECRET_CALL_ANSWER_PAYLOAD", "SECRET_PASSWORD_ARG",
+        "NEVER_IN_CHANGES_INSTRUCTIONS",
+    ]
+    for secret in forbidden:
+        assert secret not in combined, f"leaked {secret!r} in changes"

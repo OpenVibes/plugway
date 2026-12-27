@@ -34,7 +34,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import quote, urlsplit, urlunsplit
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 USER_AGENT = "plugway-cli/" + VERSION
 PROTOCOL = "2025-06-18"
 CALL_TIMEOUT_S = 300

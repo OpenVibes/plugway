@@ -32,7 +32,7 @@ You run a few small apps, and each has its own MCP server. Each one is registere
 - **Six tools instead of all of them.** `apps`, `request_apps`, `find_tools`, `describe_tools`, `call` and `app_guide`. In the demo (10 apps, 75 tools) an agent starts with about 900 tokens of instructions and tools; loading the same apps one by one would cost about 4,600. Tokens are estimated as characters ÷ 4.
 - **Plain answers about what didn't happen.** `NOT DONE:` means a rule or a person stopped it. `FAILED:` means it was tried and went wrong. A wrong tool name gets the three closest ones, and wrong arguments get the schema back, before the app is touched.
 - **Long answers in parts.** Text over 20,000 characters is cut at a line end, with a handle for the next part. Images pass through.
-- **Your instructions, once.** Write them in Plugway, with a note per app; every agent gets them when it connects, in at most 400 words.
+- **Your instructions, once.** Write them in Plugway, with a note per app; every agent gets them when it connects, in at most 500 words.
 - **Pins and direct mode.** A profile can list chosen tools as real tools (`app__tool`), or every tool it may use. Listing everything saves nothing: a profile of three apps in the demo costs about 1,800 tokens that way, against 1,400 one by one.
 
 **You stay in charge**
@@ -42,6 +42,7 @@ You run a few small apps, and each has its own MCP server. Each one is registere
 - **A log of every call.** Who, which tool, the arguments with secrets hidden, how long it took and how it ended. Answers are never stored, only their size. Usage shows what's used, what never is and what keeps failing.
 - **Undo.** Changes are listed in Activity with who made them. Unplugged apps wait 30 days in the trash, key included.
 - **Management over MCP.** With a `full` key an agent can plug in apps, switch them and set rules. A looser rule becomes a question for you.
+- **Changes.** Call `plugway.changes` (with a `full` key) or `GET /api/v1/changes` with a time range such as `yesterday` or `last 7 days` (see [`docs/CHANGES.md`](docs/CHANGES.md)).
 
 **Switches and power**
 

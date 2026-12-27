@@ -32,9 +32,11 @@ async def decide(approval_id: int, body: Decision, c: C, who: Person) -> dict[st
 
 @router.get("/calls")
 async def calls(c: C, who: Who, app: str = "", tool: str = "", key: int | None = None, status: Literal["", "ok", "error", "refused", "waiting"] = "",
-                q: str = "", before: Before = None, limit: Limit = 50) -> dict[str, Any]:
+                q: str = "", before: Before = None, limit: Limit = 50,
+                from_: str | None = Query(None, alias="from"), to: str | None = None) -> dict[str, Any]:
     # A search may read the whole log, so it doesn't run where every agent's call does.
-    return await asyncio.to_thread(c.calls.list, app=app, tool=tool, key=key, status=status, q=q, before=before, limit=limit)
+    return await asyncio.to_thread(c.calls.list, app=app, tool=tool, key=key, status=status, q=q, before=before, limit=limit,
+                                   from_s=from_, to_s=to)
 
 
 @router.get("/calls/{call_id}")
@@ -47,9 +49,17 @@ async def usage_of(c: C, who: Who, days: int = Query(7, ge=1, le=30)) -> dict[st
     return await usage(c.calls, c.apps, days, c.settings.tz)
 
 
+@router.get("/changes")
+async def changes(c: C, who: Who, from_: str | None = Query(None, alias="from"), to: str | None = None,
+                  kinds: str | None = None, actor: str | None = None, limit: Limit = 50,
+                  cursor: str | None = None) -> dict[str, Any]:
+    return c.changes.list(from_s=from_, to_s=to, kinds=kinds, actor=actor, limit=limit, cursor=cursor)
+
+
 @router.get("/activity")
-async def activity(c: C, who: Who, before: Before = None, limit: Limit = 50) -> dict[str, Any]:
-    return c.activity.list(before, limit)
+async def activity(c: C, who: Who, before: Before = None, limit: Limit = 50,
+                   from_: str | None = Query(None, alias="from"), to: str | None = None) -> dict[str, Any]:
+    return c.activity.list(before, limit, from_s=from_, to_s=to)
 
 
 @router.post("/activity/{item_id}/undo")

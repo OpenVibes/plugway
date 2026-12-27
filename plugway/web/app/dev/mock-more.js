@@ -104,7 +104,7 @@ function page(list, query, id = (x) => x.id) {
 
 function instructions() {
   const { text, updated_at } = db.instructions;
-  return { text, words: words(text), tokens: Math.ceil(text.length / 4), limit_words: 400, updated_at };
+  return { text, words: words(text), tokens: Math.ceil(text.length / 4), limit_words: 500, updated_at };
 }
 
 function switchSet(set, on) {

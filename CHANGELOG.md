@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+- `plugway.changes` and `GET /api/v1/changes`: what changed in Plugway, when, and who did it, with time ranges in words such
+  as `yesterday` or `last 7 days` (`docs/CHANGES.md`). `recent_activity`, `recent_calls`, `list_apps` and `list_sets` take
+  `from` and `to` too. Keys, addresses with passwords and what was in a call never appear.
+- Agents with a full key are told that every app has `changes`. The greeting may have 500 words instead of 400, so the
+  apps' own descriptions stay whole.
+
 ## 0.1.1
 
 - An app's switch now decides whether agents can use it, and leaves its server running. It used to stop the server, and

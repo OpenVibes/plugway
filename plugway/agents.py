@@ -156,7 +156,10 @@ class Agents:
         if isinstance(app, Wrong):
             return say((NOT_DONE if app.rule else FAILED) + app.text, not app.rule)
         if app["id"] == 0:
-            return say("Plugway's own tools change Plugway itself. Every change is listed in recent_activity and can be undone.")
+            return say(
+                "Plugway's own tools change Plugway itself. To see what happened, call `plugway.changes` with a time range "
+                "such as `yesterday` or `last 7 days`; every change is also in recent_activity and can be undone."
+            )
         note = f"The user's note: {app['note']}\n\n" if app["note"] else ""
         return say(note + (f"{DATA}\n{app['guide'].strip()}" if app["guide"].strip() else f"{app['name']} has no guide of its own."))
 

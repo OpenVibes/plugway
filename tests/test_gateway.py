@@ -147,7 +147,7 @@ async def test_instructions_budget(site: Site, fakes: Fakes) -> None:
     mine = " ".join(f"w{n}" for n in range(250))
     await site("PUT", "/instructions", {"text": mine})
     text = (await (await site.agent()).start())["instructions"]
-    assert mine in text and len(text.split()) <= 400
+    assert mine in text and len(text.split()) <= 500
     assert all(f"app{n}" in text for n in range(25))
 
 

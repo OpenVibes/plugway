@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
 from .api import Body, C
 from .deps import Who
@@ -23,8 +23,9 @@ class Switch(Body):
 
 
 @router.get("/sets")
-async def sets(c: C, who: Who) -> dict[str, Any]:
-    return {"sets": c.sets.list()}
+async def sets(c: C, who: Who, from_: str | None = Query(None, alias="from"), to: str | None = None) -> dict[str, Any]:
+    lo, hi = c.changes.bounds(from_, to)
+    return {"sets": c.sets.list(lo, hi)}
 
 
 @router.post("/sets")

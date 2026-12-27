@@ -18,6 +18,7 @@ from .auth import Auth
 from .bus import Bus
 from .calls import Calls
 from .catalog import Catalog
+from .changes import Changes
 from .config import Settings
 from .db import DB, NotFound
 from .feed import Feed
@@ -61,15 +62,17 @@ class Core:
         self.apps = Apps(self.db, self.bus, self.vault, self.redactor, clock)
         self.control = (control or partial(Power, socket=settings.power))(self.apps, self.upstream, self.prefs)
         self.health = Health(self.apps, self.upstream, self.control)
-        self.activity, self.feed = Activity(self.db, self.bus, clock), Feed(self.db, clock)
+        self.activity = Activity(self.db, self.bus, clock, settings.tz)
+        self.feed = Feed(self.db, clock)
+        self.changes = Changes(self.db, self.redactor, settings.tz, clock)
         self.policies = Policies(self.db)
         self.profiles = Profiles(self.db, self.bus, self.apps, self.policies, self.activity, clock)
         self.approvals = Approvals(self.db, self.bus, self.feed, self.vault, self.redactor, clock)
-        self.calls = Calls(self.db, self.bus, self.redactor, clock)
+        self.calls = Calls(self.db, self.bus, self.redactor, clock, settings.tz)
         self.welcome = Welcome(self.prefs, clock)
         names = (host_of(settings.public_url), settings.app_host)
         self.ops = Ops(self.apps, self.upstream, self.control, self.activity, self.approvals, self.profiles, self.vault, names, clock)
-        self.manage = Manage(self.apps, self.ops, self.profiles, self.activity, self.calls, self.welcome, self.bus, settings.tz)
+        self.manage = Manage(self.apps, self.ops, self.profiles, self.activity, self.calls, self.welcome, self.bus, settings.tz, self.changes)
         self.search = Search(self.apps, self.policies.builtin.values)
         self.gateway = Gateway(auth=self.auth, apps=self.apps, profiles=self.profiles, approvals=self.approvals, calls=self.calls,
                                upstream=self.upstream, control=self.control, health=self.health, prefs=self.prefs, vault=self.vault,
@@ -93,7 +96,11 @@ class Core:
         self.approvals.on_decided.append(self._decided)
         self.control.on_moved.append(self.links.moved)
         self.control.on_tick.append(self.links.tick)
-        self.control.on_noticed = lambda app, text: self.activity.add(PLUGWAY, text, app["slug"])
+        self.control.on_noticed = lambda app, text: self.activity.add(
+            PLUGWAY, text, app["slug"],
+            kind="plugway.app.started" if text.endswith(" was started outside Plugway.") else "plugway.app.stopped",
+            obj=f"app:{app['id']}", title=app["name"],
+        )
 
     def _always(self, row: dict[str, Any], by: Actor) -> None:
         """"Always" becomes the profile's own rule, so it is seen and can be changed like any other."""
@@ -115,10 +122,14 @@ class Core:
             self.control.wake_soon(app)
 
     async def revoke_key(self, key_id: int, who: Actor) -> None:
-        key = self.auth.revoke_key(key_id)
+        with self.db.tx():
+            key = self.auth.revoke_key(key_id)
+            self.approvals.expire("key_id=?", key_id)
+            self.activity.add(
+                who, f"Revoked the key {key['name']}.",
+                kind="plugway.key.deleted", obj=f"key:{key['id']}", title=key["name"],
+            )
         self.mcp.drop_key(key_id)
-        self.approvals.expire("key_id=?", key_id)
-        self.activity.add(who, f"Revoked the key {key['name']}.")
         await self.upstream.close_key(key_id)
 
     # ---------------------------------------------------------------- running
